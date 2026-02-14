@@ -1,0 +1,275 @@
+// ========================================
+// EnterpriseOS Design System
+// Unified Style Variables
+// ========================================
+
+// === Color Palette ===
+// Primary - Deep Ocean Blue
+$primary-50: #eff6ff;
+$primary-100: #dbeafe;
+$primary-200: #bfdbfe;
+$primary-300: #93c5fd;
+$primary-400: #60a5fa;
+$primary-500: #3b82f6;
+$primary-600: #2563eb;
+$primary-700: #1d4ed8;
+$primary-800: #1e40af;
+$primary-900: #1e3a8a;
+
+// Neutral - Cool Gray Scale
+$gray-50: #f8fafc;
+$gray-100: #f1f5f9;
+$gray-200: #e2e8f0;
+$gray-300: #cbd5e1;
+$gray-400: #94a3b8;
+$gray-500: #64748b;
+$gray-600: #475569;
+$gray-700: #334155;
+$gray-800: #1e293b;
+$gray-900: #0f172a;
+
+// Semantic Colors
+$success-light: #dcfce7;
+$success: #22c55e;
+$success-dark: #16a34a;
+
+$warning-light: #fef3c7;
+$warning: #f59e0b;
+$warning-dark: #d97706;
+
+$danger-light: #fee2e2;
+$danger: #ef4444;
+$danger-dark: #dc2626;
+
+$info-light: #e0f2fe;
+$info: #0ea5e9;
+$info-dark: #0284c7;
+
+// === Element Plus Compatible Variables ===
+$primary-color: $primary-500;
+$primary-light: $primary-100;
+$primary-dark: $primary-700;
+
+$color-primary: $primary-500;
+$color-primary-light-9: $primary-100;
+
+// Text Colors
+$text-color-primary: $gray-900;
+$text-color-regular: $gray-600;
+$text-color-secondary: $gray-500;
+$text-color-placeholder: $gray-400;
+
+$text-primary: $gray-900;
+$text-secondary: $gray-600;
+$text-tertiary: $gray-400;
+$text-disabled: $gray-300;
+$text-inverse: #ffffff;
+
+// Background Colors
+$bg-color-page: $gray-50;
+$bg-color: #ffffff;
+$bg-page: $gray-50;
+$bg-card: #ffffff;
+$bg-elevated: #ffffff;
+$bg-overlay: rgba($gray-900, 0.5);
+$bg-hover: $gray-100;
+$bg-active: $gray-200;
+
+// Border Colors
+$border-color-base: $gray-300;
+$border-color-light: $gray-200;
+$border-color-lighter: $gray-100;
+$border-color-extra-light: $gray-50;
+
+$border-light: $gray-200;
+$border-base: $gray-300;
+$border-dark: $gray-400;
+
+// Auxiliary Colors (Element Plus Compatible)
+$success-color: $success;
+$warning-color: $warning;
+$danger-color: $danger;
+$info-color: $info;
+
+// Neutral Colors
+$white: #ffffff;
+$light-gray: $gray-100;
+$gray: $gray-200;
+$medium-gray: $gray-400;
+$dark-gray: $gray-600;
+$deep-gray: $gray-900;
+
+// === Layout ===
+$sidebar-width: 260px;
+$sidebar-collapsed-width: 72px;
+$header-height: 64px;
+$tabs-height: 40px;
+$content-padding: 24px;
+
+// === Typography ===
+$primary-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', Roboto, 'Helvetica Neue', Arial, sans-serif;
+$font-family: $primary-font;
+$font-family-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', 'Courier New', Consolas, monospace;
+
+// Font Sizes
+$font-size-xs: 12px;
+$font-size-sm: 13px;
+$font-size-small: $font-size-sm;
+$font-size-base: 14px;
+$font-size-md: 15px;
+$font-size-lg: 16px;
+$font-size-xl: 18px;
+$font-size-h4: $font-size-xl;
+$font-size-2xl: 20px;
+$font-size-h3: $font-size-2xl;
+$font-size-3xl: 24px;
+$font-size-h2: $font-size-3xl;
+$font-size-4xl: 30px;
+$font-size-h1: 28px;
+$font-size-5xl: 36px;
+
+// Line Heights
+$line-height-tight: 1.25;
+$line-height-normal: 1.5;
+$line-height-relaxed: 1.75;
+
+$line-height-xs: 18px;
+$line-height-small: 20px;
+$line-height-base: 22px;
+$line-height-h4: 24px;
+$line-height-h3: 28px;
+$line-height-h2: 32px;
+$line-height-h1: 40px;
+
+// Font Weights
+$font-weight-light: 300;
+$font-weight-regular: 400;
+$font-weight-normal: $font-weight-regular;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+// === Spacing ===
+$spacing-base: 4px;
+$spacing-0: 0;
+$spacing-1: 4px;
+$spacing-xs: $spacing-1;
+$spacing-2: 8px;
+$spacing-sm: $spacing-2;
+$spacing-3: 12px;
+$spacing-4: 16px;
+$spacing-md: $spacing-4;
+$spacing-5: 20px;
+$spacing-6: 24px;
+$spacing-lg: $spacing-6;
+$spacing-8: 32px;
+$spacing-xl: $spacing-8;
+$spacing-10: 40px;
+$spacing-12: 48px;
+$spacing-xxl: $spacing-12;
+$spacing-16: 64px;
+
+// === Border Radius ===
+$border-radius-sm: 6px;
+$border-radius-base: 8px;
+$border-radius-md: $border-radius-base;
+$border-radius-lg: 12px;
+$border-radius-xl: 16px;
+$border-radius-xxl: 20px;
+
+// === Shadows ===
+$shadow-xs: 0 1px 2px 0 rgba($gray-900, 0.05);
+$shadow-sm: 0 1px 3px 0 rgba($gray-900, 0.1), 0 1px 2px -1px rgba($gray-900, 0.1);
+$shadow-md: 0 4px 6px -1px rgba($gray-900, 0.1), 0 2px 4px -2px rgba($gray-900, 0.1);
+$shadow-lg: 0 10px 15px -3px rgba($gray-900, 0.1), 0 4px 6px -4px rgba($gray-900, 0.1);
+$shadow-xl: 0 20px 25px -5px rgba($gray-900, 0.1), 0 8px 10px -6px rgba($gray-900, 0.1);
+$shadow-card: 0 1px 3px rgba($gray-900, 0.08), 0 1px 2px rgba($gray-900, 0.06);
+$shadow-card-hover: 0 4px 12px rgba($gray-900, 0.1), 0 2px 6px rgba($gray-900, 0.08);
+$shadow-dropdown: 0 4px 16px rgba($gray-900, 0.12);
+$shadow-modal: 0 8px 32px rgba($gray-900, 0.16);
+
+$box-shadow-base: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+$box-shadow-light: 0 2px 8px 0 rgba(0, 0, 0, 0.08);
+$box-shadow-dark: 0 4px 16px 0 rgba(0, 0, 0, 0.12);
+
+// === Transitions ===
+$transition-fast: 150ms ease;
+$transition-base: 200ms ease;
+$transition-slow: 300ms ease;
+$transition-slower: 500ms ease;
+
+// === Z-Index Scale ===
+$z-dropdown: 1000;
+$z-sticky: 1020;
+$z-fixed: 1030;
+$z-modal-backdrop: 1040;
+$z-modal: 1050;
+$z-popover: 1060;
+$z-tooltip: 1070;
+
+// === Breakpoints ===
+$breakpoint-sm: 640px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 1024px;
+$breakpoint-xl: 1280px;
+$breakpoint-2xl: 1536px;
+
+// === Component Specific ===
+// Sidebar
+$sidebar-bg: linear-gradient(180deg, $gray-900 0%, $gray-800 100%);
+$sidebar-text: $gray-300;
+$sidebar-text-active: #ffffff;
+$sidebar-icon: $gray-400;
+$sidebar-icon-active: $primary-400;
+$sidebar-hover-bg: rgba(255, 255, 255, 0.08);
+$sidebar-active-bg: rgba($primary-500, 0.2);
+
+// Header
+$header-bg: #ffffff;
+$header-border: $gray-200;
+$header-icon: $gray-500;
+$header-icon-hover: $primary-600;
+
+// Card
+$card-bg: #ffffff;
+$card-border: $gray-200;
+$card-radius: $border-radius-lg;
+
+// Table
+$table-header-bg: $gray-50;
+$table-border: $gray-200;
+$table-row-hover: $gray-50;
+$table-stripe: $gray-50;
+
+// Form
+$input-bg: #ffffff;
+$input-border: $gray-300;
+$input-focus-border: $primary-500;
+$input-focus-shadow: 0 0 0 3px rgba($primary-500, 0.15);
+$input-placeholder: $gray-400;
+
+// Button
+$btn-primary-bg: $primary-600;
+$btn-primary-hover: $primary-700;
+$btn-primary-active: $primary-800;
+$btn-default-bg: #ffffff;
+$btn-default-border: $gray-300;
+$btn-default-hover-bg: $gray-50;
+$btn-default-hover-border: $gray-400;
+
+// === Dark Theme Variables ===
+$dark-bg: $gray-900;
+$dark-bg-page: $gray-900;
+$dark-bg-card: $gray-800;
+$dark-bg-elevated: $gray-800;
+$dark-header-bg: $gray-800;
+$dark-sidebar-bg: $gray-900;
+$dark-content-bg: $gray-800;
+$dark-card-bg: $gray-800;
+$dark-text: $gray-100;
+$dark-text-primary: $gray-100;
+$dark-text-secondary: $gray-400;
+$dark-border-color: $gray-700;
+$dark-border: $gray-700;
+$dark-hover-bg: $gray-700;
+$dark-active-bg: $gray-600;
