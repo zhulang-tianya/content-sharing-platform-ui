@@ -1,9 +1,16 @@
-import axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse, InternalAxiosRequestConfig } from 'axios'
+import axios, {
+  AxiosInstance,
+  AxiosRequestConfig,
+  AxiosResponse,
+  InternalAxiosRequestConfig
+} from 'axios'
 import { checkStatus } from './checkStatus'
 import { getToken } from '@/utils/auth/token'
 import { message } from '@/utils/common/message'
+import { handleMockRequest } from '../mock'
 
 const baseURL = import.meta.env.VITE_API_BASE_URL
+const useMock = import.meta.env.VITE_USE_MOCK === 'true'
 
 const service: AxiosInstance = axios.create({
   baseURL,
@@ -21,7 +28,8 @@ service.interceptors.request.use(
     }
     return config
   },
-  (error) => {
+  error => {
+    message.error('请求参数错误')
     return Promise.reject(error)
   }
 )
@@ -30,15 +38,15 @@ service.interceptors.response.use(
   (response: AxiosResponse) => {
     const { data } = response
     const { code, message: msg } = data
-    
+
     if (code === 200 || code === 0) {
       return data
     }
-    
+
     message.error(msg || '请求失败')
     return Promise.reject(new Error(msg || 'Error'))
   },
-  (error) => {
+  error => {
     const { response } = error
     if (response) {
       checkStatus(response.status, response.data?.message)
@@ -49,18 +57,25 @@ service.interceptors.response.use(
   }
 )
 
-export interface RequestOptions {
+export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH'
+
+export interface RequestOptions<T = any, R = any> {
   url: string
-  method?: 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH'
-  data?: any
-  params?: any
+  method?: HttpMethod
+  data?: T
+  params?: T
   headers?: any
   timeout?: number
+  useMockFallback?: boolean
 }
 
-export const request = <T = any>(options: RequestOptions): Promise<T> => {
-  const { url, method = 'GET', data, params, headers, timeout } = options
-  
+export const request = <T = any, R = any>(options: RequestOptions<T, R>): Promise<R> => {
+  const { url, method = 'GET', data, params, headers, timeout, useMockFallback = false } = options
+
+  if (useMock) {
+    return handleMockRequest<R>(url, method, data || params)
+  }
+
   const config: AxiosRequestConfig = {
     url,
     method,
@@ -69,24 +84,53 @@ export const request = <T = any>(options: RequestOptions): Promise<T> => {
     headers,
     timeout
   }
-  
-  return service.request<any, T>(config)
+
+  return service
+    .request(config)
+    .then(res => res.data as R)
+    .catch(error => {
+      if (useMockFallback) {
+        console.warn(`API调用失败，使用mock数据作为 fallback: ${url}`, error)
+        return handleMockRequest<R>(url, method, data || params)
+      }
+      return Promise.reject(error)
+    })
 }
 
-export const get = <T = any>(url: string, params?: any, headers?: any): Promise<T> => {
-  return request<T>({ url, method: 'GET', params, headers })
+export const get = <T = any, R = any>(
+  url: string,
+  params?: T,
+  headers?: any,
+  useMockFallback?: boolean
+): Promise<R> => {
+  return request<T, R>({ url, method: 'GET', params, headers, useMockFallback })
 }
 
-export const post = <T = any>(url: string, data?: any, headers?: any): Promise<T> => {
-  return request<T>({ url, method: 'POST', data, headers })
+export const post = <T = any, R = any>(
+  url: string,
+  data?: T,
+  headers?: any,
+  useMockFallback?: boolean
+): Promise<R> => {
+  return request<T, R>({ url, method: 'POST', data, headers, useMockFallback })
 }
 
-export const put = <T = any>(url: string, data?: any, headers?: any): Promise<T> => {
-  return request<T>({ url, method: 'PUT', data, headers })
+export const put = <T = any, R = any>(
+  url: string,
+  data?: T,
+  headers?: any,
+  useMockFallback?: boolean
+): Promise<R> => {
+  return request<T, R>({ url, method: 'PUT', data, headers, useMockFallback })
 }
 
-export const del = <T = any>(url: string, params?: any, headers?: any): Promise<T> => {
-  return request<T>({ url, method: 'DELETE', params, headers })
+export const del = <T = any, R = any>(
+  url: string,
+  params?: T,
+  headers?: any,
+  useMockFallback?: boolean
+): Promise<R> => {
+  return request<T, R>({ url, method: 'DELETE', params, headers, useMockFallback })
 }
 
 export default service

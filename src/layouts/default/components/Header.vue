@@ -7,7 +7,7 @@
           <Expand v-else />
         </el-icon>
       </button>
-      
+
       <Breadcrumb v-if="showBreadcrumb" />
     </div>
 
@@ -30,16 +30,22 @@
 
         <el-tooltip content="风格设置" placement="bottom">
           <button
-class="action-btn"
-@click="() => {
-            showStyleDrawer = true
-            console.log('showStyleDrawer:', showStyleDrawer)
-          }">
+            class="action-btn"
+            @click="
+              () => {
+                showStyleDrawer = true
+                console.log('showStyleDrawer:', showStyleDrawer)
+              }
+            "
+          >
             <el-icon :size="18"><Brush /></el-icon>
           </button>
         </el-tooltip>
 
-        <el-tooltip :content="getNotificationCount > 0 ? `${getNotificationCount} 条通知` : '通知'" placement="bottom">
+        <el-tooltip
+          :content="getNotificationCount > 0 ? `${getNotificationCount} 条通知` : '通知'"
+          placement="bottom"
+        >
           <button class="action-btn notification-btn" @click="navigateToNotification">
             <el-badge :value="getNotificationCount" :hidden="getNotificationCount === 0" :max="99">
               <el-icon :size="18"><Bell /></el-icon>
@@ -98,10 +104,7 @@ class="action-btn"
     </el-dialog>
 
     <!-- 风格设置抽屉 -->
-    <StyleDrawer 
-      :visible="showStyleDrawer" 
-      @update:visible="(value) => showStyleDrawer = value"
-    />
+    <StyleDrawer :visible="showStyleDrawer" @update:visible="value => (showStyleDrawer = value)" />
   </header>
 </template>
 
@@ -109,9 +112,18 @@ class="action-btn"
 import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessageBox } from 'element-plus'
-import { 
-  Search, Bell, User, Setting, SwitchButton, ArrowDown,
-  FullScreen, Close, Expand, Fold, Brush
+import {
+  Search,
+  Bell,
+  User,
+  Setting,
+  SwitchButton,
+  ArrowDown,
+  FullScreen,
+  Close,
+  Expand,
+  Fold,
+  Brush
 } from '@element-plus/icons-vue'
 import { useUserStore } from '@/stores/modules/user'
 import Breadcrumb from './Breadcrumb.vue'
@@ -134,7 +146,7 @@ const emit = defineEmits<{
 const router = useRouter()
 const userStore = useUserStore()
 
-const username = computed(() => userStore.getUserInfo?.name || '管理员')
+const username = computed(() => userStore.getUserInfo?.nickname || '管理员')
 const getNotificationCount = computed(() => 3)
 
 const isFullscreen = ref(false)
@@ -411,15 +423,15 @@ async function handleUserCommand(command: string) {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 
     .el-input__wrapper {
-        border-radius: 8px;
-        border: 1px solid rgba(64, 158, 255, 0.2);
-        background: var(--bg-color);
+      border-radius: 8px;
+      border: 1px solid rgba(64, 158, 255, 0.2);
+      background: var(--bg-color);
 
-        &:focus-within {
-          border-color: var(--primary-color);
-          box-shadow: 0 0 0 2px rgba(64, 158, 255, 0.2);
-        }
+      &:focus-within {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 2px rgba(64, 158, 255, 0.2);
       }
+    }
   }
 }
 

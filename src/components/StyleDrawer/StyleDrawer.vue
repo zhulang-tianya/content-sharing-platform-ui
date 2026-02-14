@@ -1,88 +1,63 @@
 <template>
   <Teleport to="body">
-    <div 
-      class="style-drawer-container" 
-      :class="{ 'visible': visible }"
-    >
+    <div class="style-drawer-container" :class="{ visible: visible }">
       <!-- 遮罩层 -->
-      <div 
-        class="style-drawer-mask" 
-        :class="{ 'visible': visible }"
-        @click="handleClose"
-      />
-      
+      <div class="style-drawer-mask" :class="{ visible: visible }" @click="handleClose" />
+
       <!-- 抽屉内容 -->
-      <div 
-        class="style-drawer"
-        :class="{ 'visible': visible }"
-      >
+      <div class="style-drawer" :class="{ visible: visible }">
         <div class="style-drawer-header">
           <h3>风格设置</h3>
-          <el-button 
-            link 
-            class="close-btn"
-            @click="handleClose"
-          >
+          <el-button link class="close-btn" @click="handleClose">
             <el-icon><Close /></el-icon>
           </el-button>
         </div>
-        
+
         <div class="style-drawer-content">
           <!-- 预设风格 -->
           <div class="style-section">
             <h4>预设风格</h4>
             <div class="style-presets">
-              <div 
-                v-for="style in presetStyles" 
+              <div
+                v-for="style in presetStyles"
                 :key="style.id"
                 class="style-preset-item"
-                :class="{ 'active': currentStyle === style.id }"
+                :class="{ active: currentStyle === style.id }"
                 @click="selectStyle(style.id)"
               >
-                <div class="style-preview" :style="style.preview"/>
+                <div class="style-preview" :style="style.preview" />
                 <span>{{ style.name }}</span>
               </div>
             </div>
           </div>
-          
+
           <!-- 自定义风格 -->
           <div class="style-section">
             <h4>自定义风格</h4>
             <div class="custom-style-section">
-              <el-button 
-                type="primary" 
-                plain 
-                class="custom-style-btn"
-                @click="openCustomStyle"
-              >
+              <el-button type="primary" plain class="custom-style-btn" @click="openCustomStyle">
                 <el-icon><Brush /></el-icon>
                 自定义主题
               </el-button>
-              
+
               <!-- 自定义选项 -->
               <div v-if="showCustomOptions" class="custom-style-options">
                 <el-form label-width="80px">
                   <el-form-item label="主色调">
-                    <el-color-picker 
-                      v-model="customStyle.primaryColor" 
+                    <el-color-picker
+                      v-model="customStyle.primaryColor"
                       @change="updateCustomStyle"
                     />
                   </el-form-item>
-                  
+
                   <el-form-item label="背景色">
-                    <el-color-picker 
-                      v-model="customStyle.bgColor" 
-                      @change="updateCustomStyle"
-                    />
+                    <el-color-picker v-model="customStyle.bgColor" @change="updateCustomStyle" />
                   </el-form-item>
-                  
+
                   <el-form-item label="文本色">
-                    <el-color-picker 
-                      v-model="customStyle.textColor" 
-                      @change="updateCustomStyle"
-                    />
+                    <el-color-picker v-model="customStyle.textColor" @change="updateCustomStyle" />
                   </el-form-item>
-                  
+
                   <el-form-item>
                     <el-button type="primary" @click="saveCustomStyle">保存设置</el-button>
                     <el-button @click="resetCustomStyle">重置</el-button>
@@ -91,16 +66,16 @@
               </div>
             </div>
           </div>
-          
+
           <!-- 字体设置 -->
           <div class="style-section">
             <h4>字体设置</h4>
             <div class="font-settings">
               <el-select v-model="fontFamily" class="w-full mb-4" @change="updateFontFamily">
-                <el-option 
-                  v-for="option in fontOptions" 
-                  :key="option.value" 
-                  :label="option.label" 
+                <el-option
+                  v-for="option in fontOptions"
+                  :key="option.value"
+                  :label="option.label"
                   :value="option.value"
                 />
               </el-select>
@@ -111,12 +86,16 @@
               </div>
             </div>
           </div>
-          
+
           <!-- 布局设置 -->
           <div class="style-section">
             <h4>布局设置</h4>
             <div class="layout-settings">
-              <el-radio-group v-model="layoutType" class="layout-options" @change="updateLayoutType">
+              <el-radio-group
+                v-model="layoutType"
+                class="layout-options"
+                @change="updateLayoutType"
+              >
                 <el-radio-button label="compact">紧凑布局</el-radio-button>
                 <el-radio-button label="comfortable">舒适布局</el-radio-button>
                 <el-radio-button label="spacious">宽松布局</el-radio-button>
@@ -131,8 +110,12 @@
               </div>
               <div class="layout-description">
                 <span v-if="layoutType === 'compact'">紧凑布局：节省空间，适合小屏幕设备</span>
-                <span v-else-if="layoutType === 'comfortable'">舒适布局：平衡空间和内容展示，适合大多数场景</span>
-                <span v-else-if="layoutType === 'spacious'">宽松布局：更多留白，提升阅读体验，适合大屏幕设备</span>
+                <span v-else-if="layoutType === 'comfortable'">
+                  舒适布局：平衡空间和内容展示，适合大多数场景
+                </span>
+                <span v-else-if="layoutType === 'spacious'">
+                  宽松布局：更多留白，提升阅读体验，适合大屏幕设备
+                </span>
               </div>
             </div>
           </div>
@@ -300,7 +283,7 @@ function getCurrentFontFamily() {
 // 监听外部visible变化
 watch(
   () => props.visible,
-  (newValue) => {
+  newValue => {
     if (newValue) {
       // 同步最新的样式设置
       currentStyle.value = styleStore.getCurrentStyle
@@ -328,7 +311,7 @@ watch(
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.3s ease;
-  
+
   &.visible {
     pointer-events: auto;
     opacity: 1;
@@ -344,7 +327,7 @@ watch(
   background-color: rgba($gray-900, 0.5);
   opacity: 0;
   transition: opacity 0.3s ease;
-  
+
   &.visible {
     opacity: 1;
   }
@@ -363,7 +346,7 @@ watch(
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  
+
   &.visible {
     transform: translateX(0);
   }
@@ -402,7 +385,7 @@ watch(
 
 .style-section {
   margin-bottom: $spacing-xl;
-  
+
   h4 {
     margin: 0 0 $spacing-md 0;
     font-size: $font-size-base;
@@ -426,13 +409,13 @@ watch(
   border-radius: $border-radius-lg;
   cursor: pointer;
   transition: all $transition-base;
-  
+
   &:hover {
     border-color: $primary-color;
     box-shadow: $shadow-sm;
     transform: translateY(-2px);
   }
-  
+
   &.active {
     border-color: $primary-color;
     box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
@@ -479,26 +462,26 @@ watch(
     background-color: $bg-color;
     text-align: center;
     transition: all $transition-base;
-    
+
     &:hover {
       box-shadow: $shadow-sm;
       border-color: $primary-color;
     }
   }
-  
+
   .font-preview-title {
     margin: 0 0 $spacing-sm 0;
     font-size: $font-size-sm;
     color: $text-color-secondary;
     font-weight: $font-weight-medium;
   }
-  
+
   .font-preview-text {
     margin: 0 0 $spacing-xs 0;
     font-size: $font-size-base;
     color: $text-color-primary;
   }
-  
+
   .font-preview-text-cn {
     margin: 0;
     font-size: $font-size-base;
@@ -514,7 +497,7 @@ watch(
     flex-direction: column;
     gap: $spacing-sm;
   }
-  
+
   .layout-preview {
     padding: $spacing-lg;
     border: 1px solid $border-color-light;
@@ -522,13 +505,13 @@ watch(
     background-color: $bg-color;
     margin-bottom: $spacing-md;
     transition: all $transition-base;
-    
+
     &:hover {
       box-shadow: $shadow-sm;
       border-color: $primary-color;
     }
   }
-  
+
   .layout-preview-header {
     font-size: $font-size-sm;
     color: $text-color-secondary;
@@ -536,20 +519,20 @@ watch(
     margin-bottom: $spacing-md;
     text-align: center;
   }
-  
+
   .layout-preview-content {
     display: grid;
     gap: $spacing-md;
-    
+
     &.layout-preview-compact {
       gap: $spacing-sm;
     }
-    
+
     &.layout-preview-spacious {
       gap: $spacing-lg;
     }
   }
-  
+
   .layout-preview-card {
     padding: $spacing-md;
     background-color: $bg-color;
@@ -558,18 +541,18 @@ watch(
     text-align: center;
     font-size: $font-size-sm;
     color: $text-color-secondary;
-    
+
     .layout-preview-compact & {
       padding: $spacing-sm;
       font-size: $font-size-xs;
     }
-    
+
     .layout-preview-spacious & {
       padding: $spacing-lg;
       font-size: $font-size-base;
     }
   }
-  
+
   .layout-description {
     font-size: $font-size-sm;
     color: $text-color-secondary;
@@ -584,17 +567,17 @@ watch(
     width: 100%;
     max-width: 320px;
   }
-  
+
   .style-presets {
     grid-template-columns: repeat(2, 1fr);
   }
-  
+
   .font-settings {
     .font-preview {
       padding: $spacing-md;
     }
   }
-  
+
   .layout-settings {
     .layout-preview {
       padding: $spacing-md;
@@ -606,31 +589,31 @@ watch(
   .style-drawer {
     max-width: 280px;
   }
-  
+
   .style-drawer-content {
     padding: $spacing-md;
   }
-  
+
   .style-section {
     margin-bottom: $spacing-lg;
   }
-  
+
   .font-settings {
     .font-preview {
       padding: $spacing-sm;
     }
-    
+
     .font-preview-text,
     .font-preview-text-cn {
       font-size: $font-size-sm;
     }
   }
-  
+
   .layout-settings {
     .layout-options {
       margin-bottom: $spacing-md;
     }
-    
+
     .layout-preview {
       padding: $spacing-sm;
     }

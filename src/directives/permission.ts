@@ -8,12 +8,12 @@ function checkPermission(el: HTMLElement, binding: DirectiveBinding<string | str
 
   if (value && value instanceof Array && value.length > 0) {
     const hasPermission = permissions.some((permission: string) => value.includes(permission))
-    
+
     if (!hasPermission) {
       el.parentNode?.removeChild(el)
     }
   } else {
-    throw new Error('need permissions! Like v-permission="[\'user:add\',\'user:edit\']"')
+    throw new Error("need permissions! Like v-permission=\"['user:add','user:edit']\"")
   }
 }
 

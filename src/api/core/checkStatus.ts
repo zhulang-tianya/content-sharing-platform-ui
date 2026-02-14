@@ -3,7 +3,7 @@ import { useUserStoreWithOut } from '@/stores/modules/user'
 
 export function checkStatus(status: number, msg: string): void {
   const userStore = useUserStoreWithOut()
-  
+
   switch (status) {
     case 400:
       message.error(msg || '请求错误')

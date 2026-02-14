@@ -38,7 +38,7 @@ export function getIcon(route: RouteLocationNormalized): string {
 
 export function flattenRoutes(routes: RouteRecordRaw[]): RouteRecordRaw[] {
   const result: RouteRecordRaw[] = []
-  
+
   function flatten(routeList: RouteRecordRaw[]) {
     routeList.forEach(route => {
       result.push(route)
@@ -47,16 +47,22 @@ export function flattenRoutes(routes: RouteRecordRaw[]): RouteRecordRaw[] {
       }
     })
   }
-  
+
   flatten(routes)
   return result
 }
 
-export function filterRoutes(routes: RouteRecordRaw[], predicate: (route: RouteRecordRaw) => boolean): RouteRecordRaw[] {
+export function filterRoutes(
+  routes: RouteRecordRaw[],
+  predicate: (route: RouteRecordRaw) => boolean
+): RouteRecordRaw[] {
   return routes.filter(predicate)
 }
 
-export function findRoute(routes: RouteRecordRaw[], predicate: (route: RouteRecordRaw) => boolean): RouteRecordRaw | undefined {
+export function findRoute(
+  routes: RouteRecordRaw[],
+  predicate: (route: RouteRecordRaw) => boolean
+): RouteRecordRaw | undefined {
   return routes.find(predicate)
 }
 

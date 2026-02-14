@@ -5,7 +5,10 @@ import 'dayjs/locale/zh-cn'
 dayjs.extend(relativeTime)
 dayjs.locale('zh-cn')
 
-export function formatDate(date: Date | string | number, format: string = 'YYYY-MM-DD HH:mm:ss'): string {
+export function formatDate(
+  date: Date | string | number,
+  format: string = 'YYYY-MM-DD HH:mm:ss'
+): string {
   return dayjs(date).format(format)
 }
 

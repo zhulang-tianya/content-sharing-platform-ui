@@ -8,7 +8,7 @@ function createLoading(el: HTMLElement, _binding: DirectiveBinding<boolean>) {
     text: '加载中...',
     background: 'rgba(255, 255, 255, 0.7)'
   })
-  
+
   el.setAttribute('loading-instance', 'true')
   ;(el as any)._loadingInstance = loadingInstance
 }

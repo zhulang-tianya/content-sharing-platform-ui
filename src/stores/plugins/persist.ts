@@ -43,14 +43,14 @@ export function piniaPersist(context: PiniaPluginContext) {
   store.$subscribe((_mutation, state) => {
     try {
       let stateToPersist = state
-      
+
       if (persistOptions.paths) {
         stateToPersist = {} as any
         persistOptions.paths.forEach(path => {
           stateToPersist[path] = state[path]
         })
       }
-      
+
       localStorage.setItem(key, JSON.stringify(stateToPersist))
     } catch (e) {
       console.error('Failed to persist state:', e)

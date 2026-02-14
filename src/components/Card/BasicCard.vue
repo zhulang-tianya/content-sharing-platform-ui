@@ -1,10 +1,5 @@
 <template>
-  <el-card
-    :header="header"
-    :shadow="shadow"
-    :body-style="bodyStyle"
-    class="basic-card"
-  >
+  <el-card :header="header" :shadow="shadow" :body-style="bodyStyle" class="basic-card">
     <template #header>
       <slot name="header">
         <div v-if="header" class="card-header">

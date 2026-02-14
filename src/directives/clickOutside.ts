@@ -12,7 +12,7 @@ document.addEventListener('mousedown', (e: MouseEvent) => {
 })
 
 document.addEventListener('mouseup', (e: MouseEvent) => {
-  nodeList.forEach((handler) => {
+  nodeList.forEach(handler => {
     handler(e, startClick)
   })
 })

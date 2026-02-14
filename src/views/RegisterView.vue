@@ -5,23 +5,20 @@
         <div class="brand-logo">
           <div class="logo-icon">
             <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect
-width="40"
-height="40"
-rx="8"
-fill="currentColor"/>
+              <rect width="40" height="40" rx="8" fill="currentColor" />
               <path
-d="M12 20L18 26L28 14"
-stroke="white"
-stroke-width="3"
-stroke-linecap="round"
-stroke-linejoin="round"/>
+                d="M12 20L18 26L28 14"
+                stroke="white"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
             </svg>
           </div>
           <h1 class="brand-name">EnterpriseOS</h1>
         </div>
         <p class="brand-tagline">现代化企业级管理解决方案</p>
-        
+
         <div class="features-grid">
           <div class="feature-item">
             <div class="feature-icon">
@@ -61,7 +58,7 @@ stroke-linejoin="round"/>
           </div>
         </div>
       </div>
-      
+
       <div class="decoration-elements">
         <div class="floating-card card-1">
           <el-icon :size="24"><TrendCharts /></el-icon>
@@ -86,11 +83,12 @@ stroke-linejoin="round"/>
         </div>
 
         <el-form
-ref="formRef"
-:model="formData"
-:rules="formRules"
-class="register-form"
-size="large">
+          ref="formRef"
+          :model="formData"
+          :rules="formRules"
+          class="register-form"
+          size="large"
+        >
           <el-form-item prop="username">
             <el-input
               v-model="formData.username"
@@ -168,30 +166,24 @@ size="large">
 
         <div class="social-register">
           <el-button class="social-btn" circle>
-            <svg
-viewBox="0 0 24 24"
-width="20"
-height="20"
-fill="currentColor">
-              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"
+              />
             </svg>
           </el-button>
           <el-button class="social-btn" circle>
-            <svg
-viewBox="0 0 24 24"
-width="20"
-height="20"
-fill="currentColor">
-              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"
+              />
             </svg>
           </el-button>
           <el-button class="social-btn" circle>
-            <svg
-viewBox="0 0 24 24"
-width="20"
-height="20"
-fill="currentColor">
-              <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path
+                d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"
+              />
             </svg>
           </el-button>
         </div>
@@ -201,7 +193,7 @@ fill="currentColor">
           <el-button link type="primary" @click="goToLogin">立即登录</el-button>
         </div>
       </div>
-      
+
       <div class="footer-info">
         <p>© 2024 EnterpriseOS. All rights reserved.</p>
       </div>
@@ -213,8 +205,20 @@ fill="currentColor">
 import { ref, reactive } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { User, Lock, Cpu, DataLine, Connection, TrendCharts, UserFilled, DocumentChecked, Message, Phone } from '@element-plus/icons-vue'
+import {
+  User,
+  Lock,
+  Cpu,
+  DataLine,
+  Connection,
+  TrendCharts,
+  UserFilled,
+  DocumentChecked,
+  Message,
+  Phone
+} from '@element-plus/icons-vue'
 import type { FormInstance, FormRules } from 'element-plus'
+import { userApi } from '@/api/system/user'
 
 const router = useRouter()
 
@@ -261,25 +265,28 @@ const formRules: FormRules = {
     { required: true, message: '请输入邮箱地址', trigger: 'blur' },
     { type: 'email', message: '请输入正确的邮箱地址', trigger: 'blur' }
   ],
-  phone: [
-    { required: true, validator: validatePhone, trigger: 'blur' }
-  ],
+  phone: [{ required: true, validator: validatePhone, trigger: 'blur' }],
   password: [
     { required: true, message: '请输入密码', trigger: 'blur' },
     { min: 8, max: 20, message: '密码长度为 8-20 个字符', trigger: 'blur' },
-    { pattern: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/, message: '密码必须包含大小写字母和数字', trigger: 'blur' }
+    {
+      pattern: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/,
+      message: '密码必须包含大小写字母和数字',
+      trigger: 'blur'
+    }
   ],
-  confirmPassword: [
-    { required: true, validator: validateConfirmPassword, trigger: 'blur' }
-  ],
+  confirmPassword: [{ required: true, validator: validateConfirmPassword, trigger: 'blur' }],
   agreement: [
-    { validator: (_rule: any, value: boolean, callback: any) => {
-      if (!value) {
-        callback(new Error('请阅读并同意用户协议'))
-      } else {
-        callback()
-      }
-    }, trigger: 'change' }
+    {
+      validator: (_rule: any, value: boolean, callback: any) => {
+        if (!value) {
+          callback(new Error('请阅读并同意用户协议'))
+        } else {
+          callback()
+        }
+      },
+      trigger: 'change'
+    }
   ]
 }
 
@@ -289,12 +296,23 @@ async function handleRegister() {
 
   loading.value = true
   try {
-    await new Promise((resolve) => setTimeout(resolve, 1500))
-    
-    ElMessage.success('注册成功！请登录您的账户')
-    router.push('/login')
-  } catch (_error) {
-    ElMessage.error('注册失败，请稍后重试')
+    const response = await userApi.register({
+      username: formData.username,
+      password: formData.password,
+      nickname: formData.username,
+      email: formData.email,
+      phone: formData.phone
+    })
+
+    if (response.code === 200) {
+      ElMessage.success('注册成功！请登录您的账户')
+      router.push('/login')
+    } else {
+      ElMessage.error(response.message || '注册失败，请稍后重试')
+    }
+  } catch (error: any) {
+    console.error('注册失败:', error)
+    ElMessage.error(error.message || '注册失败，请稍后重试')
   } finally {
     loading.value = false
   }
@@ -310,7 +328,13 @@ function goToLogin() {
   display: flex;
   min-height: 100vh;
   background: #f8fafc;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family:
+    'Inter',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
 }
 
 .register-left {
@@ -347,7 +371,7 @@ function goToLogin() {
     .logo-icon {
       width: 48px;
       height: 48px;
-      color: #409EFF;
+      color: #409eff;
     }
 
     .brand-name {
@@ -396,7 +420,7 @@ function goToLogin() {
       justify-content: center;
       background: rgba(64, 158, 255, 0.2);
       border-radius: 10px;
-      color: #409EFF;
+      color: #409eff;
     }
 
     .feature-text {
@@ -457,8 +481,13 @@ function goToLogin() {
 }
 
 @keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-15px); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
 }
 
 .register-right {
@@ -497,18 +526,20 @@ function goToLogin() {
   .register-form {
     .el-input {
       --el-input-border-radius: 10px;
-      
+
       :deep(.el-input__wrapper) {
         padding: 4px 16px;
         box-shadow: 0 0 0 1px #e5e7eb;
         transition: all 0.3s ease;
 
         &:hover {
-          box-shadow: 0 0 0 1px #409EFF;
+          box-shadow: 0 0 0 1px #409eff;
         }
 
         &.is-focus {
-          box-shadow: 0 0 0 2px rgba(64, 158, 255, 0.2), 0 0 0 1px #409EFF;
+          box-shadow:
+            0 0 0 2px rgba(64, 158, 255, 0.2),
+            0 0 0 1px #409eff;
         }
       }
     }
@@ -531,7 +562,7 @@ function goToLogin() {
       font-size: 16px;
       font-weight: 600;
       border-radius: 10px;
-      background: linear-gradient(135deg, #409EFF 0%, #3b82f6 100%);
+      background: linear-gradient(135deg, #409eff 0%, #3b82f6 100%);
       border: none;
       transition: all 0.3s ease;
 
@@ -582,8 +613,8 @@ function goToLogin() {
       transition: all 0.3s ease;
 
       &:hover {
-        border-color: #409EFF;
-        color: #409EFF;
+        border-color: #409eff;
+        color: #409eff;
         transform: translateY(-2px);
       }
     }

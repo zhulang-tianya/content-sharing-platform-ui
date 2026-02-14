@@ -39,7 +39,7 @@ export function setupRouterGuard(router: Router) {
     }
   })
 
-  router.afterEach((to) => {
+  router.afterEach(to => {
     const title = to.meta?.title
     if (title) {
       document.title = `${title} - 企业级管理系统`

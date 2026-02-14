@@ -69,6 +69,8 @@ export function useModalWithForm<T extends Record<string, any>>(
 }
 
 export type UseModalReturn = ReturnType<typeof useModal>
-export type UseModalWithFormReturn<T extends Record<string, any>> = ReturnType<typeof useModalWithForm<T>>
+export type UseModalWithFormReturn<T extends Record<string, any>> = ReturnType<
+  typeof useModalWithForm<T>
+>
 
 export default useModal

@@ -24,21 +24,21 @@ export const useStyleStore = defineStore('style', {
     fontFamily: 'system',
     layoutType: 'comfortable'
   }),
-  
+
   getters: {
-    getCurrentStyle: (state) => state.currentStyle,
-    getCustomStyle: (state) => state.customStyle,
-    getFontFamily: (state) => state.fontFamily,
-    getLayoutType: (state) => state.layoutType
+    getCurrentStyle: state => state.currentStyle,
+    getCustomStyle: state => state.customStyle,
+    getFontFamily: state => state.fontFamily,
+    getLayoutType: state => state.layoutType
   },
-  
+
   actions: {
     // 设置风格
     setStyle(styleId: string) {
       this.currentStyle = styleId
       this.applyStyle()
     },
-    
+
     // 更新自定义风格
     updateCustomStyle(style: Partial<CustomStyle>) {
       this.customStyle = { ...this.customStyle, ...style }
@@ -46,23 +46,23 @@ export const useStyleStore = defineStore('style', {
         this.applyStyle()
       }
     },
-    
+
     // 设置字体
     setFontFamily(font: string) {
       this.fontFamily = font
       this.applyFontFamily()
     },
-    
+
     // 设置布局类型
     setLayoutType(layout: string) {
       this.layoutType = layout
       this.applyLayoutType()
     },
-    
+
     // 应用风格
     applyStyle() {
       const root = document.documentElement
-      
+
       switch (this.currentStyle) {
         case 'default':
           this.applyDefaultStyle(root)
@@ -87,7 +87,7 @@ export const useStyleStore = defineStore('style', {
           break
       }
     },
-    
+
     // 应用默认风格
     applyDefaultStyle(root: HTMLElement) {
       root.setAttribute('data-theme', 'default')
@@ -97,7 +97,7 @@ export const useStyleStore = defineStore('style', {
       root.style.setProperty('--bg-color-page', '#f8fafc')
       root.style.setProperty('--bg-color-card', '#ffffff')
     },
-    
+
     // 应用深色风格
     applyDarkStyle(root: HTMLElement) {
       root.setAttribute('data-theme', 'dark')
@@ -107,7 +107,7 @@ export const useStyleStore = defineStore('style', {
       root.style.setProperty('--bg-color-page', '#1e293b')
       root.style.setProperty('--bg-color-card', '#334155')
     },
-    
+
     // 应用浅色风格
     applyLightStyle(root: HTMLElement) {
       root.setAttribute('data-theme', 'light')
@@ -117,7 +117,7 @@ export const useStyleStore = defineStore('style', {
       root.style.setProperty('--bg-color-page', '#f1f5f9')
       root.style.setProperty('--bg-color-card', '#ffffff')
     },
-    
+
     // 应用温暖风格
     applyWarmStyle(root: HTMLElement) {
       root.setAttribute('data-theme', 'warm')
@@ -127,7 +127,7 @@ export const useStyleStore = defineStore('style', {
       root.style.setProperty('--bg-color-page', '#fff7ed')
       root.style.setProperty('--bg-color-card', '#ffffff')
     },
-    
+
     // 应用清凉风格
     applyCoolStyle(root: HTMLElement) {
       root.setAttribute('data-theme', 'cool')
@@ -137,7 +137,7 @@ export const useStyleStore = defineStore('style', {
       root.style.setProperty('--bg-color-page', '#f0fdfa')
       root.style.setProperty('--bg-color-card', '#ffffff')
     },
-    
+
     // 应用优雅风格
     applyElegantStyle(root: HTMLElement) {
       root.setAttribute('data-theme', 'elegant')
@@ -147,7 +147,7 @@ export const useStyleStore = defineStore('style', {
       root.style.setProperty('--bg-color-page', '#faf5ff')
       root.style.setProperty('--bg-color-card', '#ffffff')
     },
-    
+
     // 应用自定义风格
     applyCustomStyle(root: HTMLElement) {
       root.setAttribute('data-theme', 'custom')
@@ -155,47 +155,57 @@ export const useStyleStore = defineStore('style', {
       root.style.setProperty('--bg-color', this.customStyle.bgColor)
       root.style.setProperty('--text-color', this.customStyle.textColor)
       root.style.setProperty('--bg-color-page', this.customStyle.bgColor)
-      root.style.setProperty('--bg-color-card', this.customStyle.bgColor === '#ffffff' ? '#ffffff' : '#ffffff')
+      root.style.setProperty(
+        '--bg-color-card',
+        this.customStyle.bgColor === '#ffffff' ? '#ffffff' : '#ffffff'
+      )
     },
-    
+
     // 应用字体
     applyFontFamily() {
       const root = document.documentElement
       let fontFamilyValue = ''
-      
+
       switch (this.fontFamily) {
         case 'system':
-          fontFamilyValue = '-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, "Helvetica Neue", Arial, sans-serif'
+          fontFamilyValue =
+            '-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, "Helvetica Neue", Arial, sans-serif'
           break
         case 'inter':
-          fontFamilyValue = '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, "Helvetica Neue", Arial, sans-serif'
+          fontFamilyValue =
+            '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, "Helvetica Neue", Arial, sans-serif'
           break
         case 'roboto':
-          fontFamilyValue = '"Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif'
+          fontFamilyValue =
+            '"Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif'
           break
         case 'noto-sans':
-          fontFamilyValue = '"Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif'
+          fontFamilyValue =
+            '"Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif'
           break
         case 'noto-sans-sc':
-          fontFamilyValue = '"Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", Arial, sans-serif'
+          fontFamilyValue =
+            '"Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", Arial, sans-serif'
           break
         case 'microsoft-yahei':
-          fontFamilyValue = '"Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", Arial, sans-serif'
+          fontFamilyValue =
+            '"Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", Arial, sans-serif'
           break
         case 'pingfang-sc':
-          fontFamilyValue = '"PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", Arial, sans-serif'
+          fontFamilyValue =
+            '"PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", Arial, sans-serif'
           break
         default:
           fontFamilyValue = this.fontFamily
       }
-      
+
       root.style.setProperty('--font-family', fontFamilyValue)
     },
-    
+
     // 应用布局类型
     applyLayoutType() {
       const root = document.documentElement
-      
+
       switch (this.layoutType) {
         case 'compact':
           root.style.setProperty('--spacing-base', '4px')
@@ -211,7 +221,7 @@ export const useStyleStore = defineStore('style', {
           break
       }
     },
-    
+
     // 初始化风格
     initStyle() {
       this.applyStyle()
@@ -219,7 +229,7 @@ export const useStyleStore = defineStore('style', {
       this.applyLayoutType()
     }
   },
-  
+
   // 持久化存储
   persist: {
     key: 'style-settings',

@@ -44,12 +44,12 @@ export const useSystemStore = defineStore('system', {
   }),
 
   getters: {
-    getTheme: (state) => state.theme,
-    getMenuCollapsed: (state) => state.menuCollapsed,
-    getBreadcrumb: (state) => state.breadcrumb,
-    getTabs: (state) => state.tabs,
-    getActiveTab: (state) => state.activeTab,
-    getSettings: (state) => state.settings
+    getTheme: state => state.theme,
+    getMenuCollapsed: state => state.menuCollapsed,
+    getBreadcrumb: state => state.breadcrumb,
+    getTabs: state => state.tabs,
+    getActiveTab: state => state.activeTab,
+    getSettings: state => state.settings
   },
 
   actions: {
@@ -85,7 +85,7 @@ export const useSystemStore = defineStore('system', {
     },
 
     addTab(tab: TabItem) {
-      const exists = this.tabs.find((t) => t.path === tab.path)
+      const exists = this.tabs.find(t => t.path === tab.path)
       if (!exists) {
         this.tabs.push(tab)
       }
@@ -93,7 +93,7 @@ export const useSystemStore = defineStore('system', {
     },
 
     removeTab(path: string) {
-      const index = this.tabs.findIndex((t) => t.path === path)
+      const index = this.tabs.findIndex(t => t.path === path)
       if (index > -1) {
         this.tabs.splice(index, 1)
         if (this.activeTab === path) {
@@ -108,7 +108,7 @@ export const useSystemStore = defineStore('system', {
     },
 
     closeOtherTabs(path: string) {
-      this.tabs = this.tabs.filter((t) => t.path === path)
+      this.tabs = this.tabs.filter(t => t.path === path)
       this.activeTab = path
     },
 

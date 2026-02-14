@@ -11,11 +11,7 @@
           @contextmenu.prevent="openContextMenu($event, tab)"
         >
           <span class="tab-title">{{ tab.label }}</span>
-          <el-icon
-            v-if="!tab.affix"
-            class="tab-close"
-            @click.stop="handleClose(tab)"
-          >
+          <el-icon v-if="!tab.affix" class="tab-close" @click.stop="handleClose(tab)">
             <Close />
           </el-icon>
         </div>
@@ -55,11 +51,7 @@
     </div>
 
     <teleport to="body">
-      <div
-        v-show="contextMenuVisible"
-        class="context-menu"
-        :style="contextMenuStyle"
-      >
+      <div v-show="contextMenuVisible" class="context-menu" :style="contextMenuStyle">
         <div class="context-menu-item" @click="handleContextCommand('refresh')">
           <el-icon><Refresh /></el-icon>
           刷新
@@ -80,7 +72,14 @@
 <script setup lang="ts">
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
-import { Close, ArrowDown, Refresh, DArrowLeft, DArrowRight, CircleClose } from '@element-plus/icons-vue'
+import {
+  Close,
+  ArrowDown,
+  Refresh,
+  DArrowLeft,
+  DArrowRight,
+  CircleClose
+} from '@element-plus/icons-vue'
 import { useSystemStore, type TabItem } from '@/stores/modules/system'
 
 const router = useRouter()
@@ -128,10 +127,10 @@ function handleCommand(command: string) {
 }
 
 function closeLeftTabs() {
-  const currentIndex = tabs.value.findIndex((t) => t.path === activeTab.value)
+  const currentIndex = tabs.value.findIndex(t => t.path === activeTab.value)
   if (currentIndex > 0) {
     const leftTabs = tabs.value.slice(0, currentIndex)
-    leftTabs.forEach((tab) => {
+    leftTabs.forEach(tab => {
       if (!tab.affix) {
         systemStore.removeTab(tab.path)
       }
@@ -140,10 +139,10 @@ function closeLeftTabs() {
 }
 
 function closeRightTabs() {
-  const currentIndex = tabs.value.findIndex((t) => t.path === activeTab.value)
+  const currentIndex = tabs.value.findIndex(t => t.path === activeTab.value)
   if (currentIndex < tabs.value.length - 1) {
     const rightTabs = tabs.value.slice(currentIndex + 1)
-    rightTabs.forEach((tab) => {
+    rightTabs.forEach(tab => {
       if (!tab.affix) {
         systemStore.removeTab(tab.path)
       }
@@ -195,7 +194,7 @@ onUnmounted(() => {
 
 watch(
   () => route.path,
-  (path) => {
+  path => {
     const tab: TabItem = {
       path,
       label: (route.meta?.title as string) || '未知页面',

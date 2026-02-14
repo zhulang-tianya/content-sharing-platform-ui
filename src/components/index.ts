@@ -20,7 +20,7 @@ const components = [
 ]
 
 export function setupComponents(app: App) {
-  components.forEach((component) => {
+  components.forEach(component => {
     if (component.name) {
       app.component(component.name, component)
     }

@@ -1,6 +1,6 @@
 <template>
   <div class="chart-component">
-    <div ref="chartRef" class="chart-container" :style="{ height: height + 'px' }"/>
+    <div ref="chartRef" class="chart-container" :style="{ height: height + 'px' }" />
   </div>
 </template>
 
@@ -40,27 +40,27 @@ let chartInstance: echarts.ECharts | null = null
 // 初始化图表
 const initChart = () => {
   if (!chartRef.value) return
-  
+
   // 销毁已有实例
   if (chartInstance) {
     chartInstance.dispose()
   }
-  
+
   // 创建新实例
   chartInstance = echarts.init(chartRef.value)
-  
+
   // 监听窗口大小变化
   window.addEventListener('resize', handleResize)
-  
+
   // 绑定事件
-  chartInstance.on('click', (params) => {
+  chartInstance.on('click', params => {
     emit('chartClick', params)
   })
-  
-  chartInstance.on('mouseover', (params) => {
+
+  chartInstance.on('mouseover', params => {
     emit('chartHover', params)
   })
-  
+
   // 更新图表
   updateChart()
 }
@@ -68,10 +68,10 @@ const initChart = () => {
 // 更新图表
 const updateChart = () => {
   if (!chartInstance) return
-  
+
   // 生成图表配置
   const chartOptions = generateChartOptions()
-  
+
   // 设置配置并渲染
   chartInstance.setOption(chartOptions, true)
 }
@@ -115,7 +115,7 @@ const generateChartOptions = () => {
       }
     ]
   }
-  
+
   // 根据图表类型调整配置
   switch (props.type) {
     case 'pie':

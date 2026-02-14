@@ -148,14 +148,14 @@ const pageSize = ref(props.pageSize)
 
 watch(
   () => props.pageNum,
-  (val) => {
+  val => {
     currentPage.value = val
   }
 )
 
 watch(
   () => props.pageSize,
-  (val) => {
+  val => {
     pageSize.value = val
   }
 )

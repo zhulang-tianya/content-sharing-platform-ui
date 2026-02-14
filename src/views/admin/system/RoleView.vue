@@ -4,7 +4,8 @@
     <div class="page-header">
       <h2 class="page-title">角色管理</h2>
       <el-button type="primary" @click="handleAddRole">
-        <el-icon><Plus /></el-icon> 新增角色
+        <el-icon><Plus /></el-icon>
+        新增角色
       </el-button>
     </div>
 
@@ -18,17 +19,24 @@
           <el-input v-model="filterForm.code" placeholder="请输入角色代码" clearable />
         </el-form-item>
         <el-form-item label="状态">
-          <el-select v-model="filterForm.status" placeholder="请选择状态" clearable popper-append-to-body>
+          <el-select
+            v-model="filterForm.status"
+            placeholder="请选择状态"
+            clearable
+            popper-append-to-body
+          >
             <el-option label="启用" value="enabled" />
             <el-option label="禁用" value="disabled" />
           </el-select>
         </el-form-item>
         <el-form-item>
           <el-button type="primary" @click="handleSearch">
-            <el-icon><Search /></el-icon> 搜索
+            <el-icon><Search /></el-icon>
+            搜索
           </el-button>
           <el-button @click="handleReset">
-            <el-icon><RefreshRight /></el-icon> 重置
+            <el-icon><RefreshRight /></el-icon>
+            重置
           </el-button>
         </el-form-item>
       </el-form>
@@ -43,7 +51,11 @@
           <template #default="scope">
             <div class="role-info">
               <span class="role-name">{{ scope.row.name }}</span>
-              <el-tag :type="scope.row.status === 'enabled' ? 'success' : 'warning'" size="small" class="role-status">
+              <el-tag
+                :type="scope.row.status === 'enabled' ? 'success' : 'warning'"
+                size="small"
+                class="role-status"
+              >
                 {{ scope.row.status === 'enabled' ? '启用' : '禁用' }}
               </el-tag>
             </div>
@@ -64,33 +76,41 @@
           <template #default="scope">
             <div class="action-buttons">
               <el-button
-type="primary"
-size="small"
-class="action-btn"
-@click="handleViewRole(scope.row)">
-                <el-icon><View /></el-icon> 查看
+                type="primary"
+                size="small"
+                class="action-btn"
+                @click="handleViewRole(scope.row)"
+              >
+                <el-icon><View /></el-icon>
+                查看
               </el-button>
               <el-button
-type="success"
-size="small"
-class="action-btn"
-@click="handleEditRole(scope.row)">
-                <el-icon><Edit /></el-icon> 编辑
+                type="success"
+                size="small"
+                class="action-btn"
+                @click="handleEditRole(scope.row)"
+              >
+                <el-icon><Edit /></el-icon>
+                编辑
               </el-button>
               <el-dropdown class="action-dropdown">
                 <el-button size="small" class="action-btn">
-                  更多 <el-icon class="el-icon--right"><ArrowDown /></el-icon>
+                  更多
+                  <el-icon class="el-icon--right"><ArrowDown /></el-icon>
                 </el-button>
                 <template #dropdown>
                   <el-dropdown-menu>
                     <el-dropdown-item @click="handleConfigurePermissions(scope.row)">
-                      <el-icon><Setting /></el-icon> 权限配置
+                      <el-icon><Setting /></el-icon>
+                      权限配置
                     </el-dropdown-item>
                     <el-dropdown-item @click="handleAssignUsers(scope.row)">
-                      <el-icon><User /></el-icon> 分配用户
+                      <el-icon><User /></el-icon>
+                      分配用户
                     </el-dropdown-item>
                     <el-dropdown-item @click="handleCopyRole(scope.row)">
-                      <el-icon><CopyDocument /></el-icon> 复制角色
+                      <el-icon><CopyDocument /></el-icon>
+                      复制角色
                     </el-dropdown-item>
                     <el-dropdown-item divided @click="handleToggleStatus(scope.row)">
                       <el-icon>
@@ -98,8 +118,13 @@ class="action-btn"
                       </el-icon>
                       {{ scope.row.status === 'enabled' ? '禁用角色' : '启用角色' }}
                     </el-dropdown-item>
-                    <el-dropdown-item divided style="color: #ef4444" @click="handleDeleteRole(scope.row.id)">
-                      <el-icon><Delete /></el-icon> 删除角色
+                    <el-dropdown-item
+                      divided
+                      style="color: #ef4444"
+                      @click="handleDeleteRole(scope.row.id)"
+                    >
+                      <el-icon><Delete /></el-icon>
+                      删除角色
                     </el-dropdown-item>
                   </el-dropdown-menu>
                 </template>
@@ -130,11 +155,7 @@ class="action-btn"
       width="600px"
       destroy-on-close
     >
-      <el-form
-ref="roleFormRef"
-:model="roleForm"
-:rules="roleRules"
-label-width="120px">
+      <el-form ref="roleFormRef" :model="roleForm" :rules="roleRules" label-width="120px">
         <el-form-item label="角色名称" prop="name">
           <el-input v-model="roleForm.name" placeholder="请输入角色名称" />
         </el-form-item>
@@ -143,10 +164,11 @@ label-width="120px">
         </el-form-item>
         <el-form-item label="角色描述" prop="description">
           <el-input
-v-model="roleForm.description"
-placeholder="请输入角色描述"
-type="textarea"
-:rows="3" />
+            v-model="roleForm.description"
+            placeholder="请输入角色描述"
+            type="textarea"
+            :rows="3"
+          />
         </el-form-item>
         <el-form-item label="状态" prop="status">
           <el-switch v-model="roleForm.status" active-value="enabled" inactive-value="disabled" />
@@ -176,10 +198,13 @@ type="textarea"
           <el-button size="small" @click="handleSelectAll">全选</el-button>
           <el-button size="small" @click="handleClearAll">清空</el-button>
           <el-button
-type="primary"
-size="small"
-:loading="savingPermissions"
-@click="handleSavePermissions">保存权限</el-button>
+            type="primary"
+            size="small"
+            :loading="savingPermissions"
+            @click="handleSavePermissions"
+          >
+            保存权限
+          </el-button>
         </div>
       </div>
       <div class="permission-config">
@@ -206,7 +231,9 @@ size="small"
       <template #footer>
         <span class="dialog-footer">
           <el-button @click="permissionDialogVisible = false">取消</el-button>
-          <el-button type="primary" :loading="savingPermissions" @click="handleSavePermissions">保存权限</el-button>
+          <el-button type="primary" :loading="savingPermissions" @click="handleSavePermissions">
+            保存权限
+          </el-button>
         </span>
       </template>
     </el-dialog>
@@ -222,21 +249,24 @@ size="small"
         <el-form :inline="true" :model="userAssignSearchForm" class="user-search-form">
           <el-form-item label="用户名称">
             <el-input
-v-model="userAssignSearchForm.name"
-placeholder="请输入用户名称"
-clearable
-@keyup.enter="loadUnassignedUsers" />
+              v-model="userAssignSearchForm.name"
+              placeholder="请输入用户名称"
+              clearable
+              @keyup.enter="loadUnassignedUsers"
+            />
           </el-form-item>
           <el-form-item label="用户账号">
             <el-input
-v-model="userAssignSearchForm.username"
-placeholder="请输入用户账号"
-clearable
-@keyup.enter="loadUnassignedUsers" />
+              v-model="userAssignSearchForm.username"
+              placeholder="请输入用户账号"
+              clearable
+              @keyup.enter="loadUnassignedUsers"
+            />
           </el-form-item>
           <el-form-item>
             <el-button type="primary" @click="loadUnassignedUsers">
-              <el-icon><Search /></el-icon> 搜索
+              <el-icon><Search /></el-icon>
+              搜索
             </el-button>
           </el-form-item>
         </el-form>
@@ -245,10 +275,11 @@ clearable
         <div class="user-assign-section">
           <h4 class="section-title">待分配用户</h4>
           <el-table
-ref="unassignedUserTableRef"
-:data="unassignedUsers"
-style="width: 100%"
-height="300px">
+            ref="unassignedUserTableRef"
+            :data="unassignedUsers"
+            style="width: 100%"
+            height="300px"
+          >
             <el-table-column type="selection" width="55" />
             <el-table-column prop="id" label="ID" width="80" />
             <el-table-column prop="username" label="用户账号" width="150" />
@@ -262,10 +293,11 @@ height="300px">
         <div class="user-assign-section">
           <h4 class="section-title">已分配用户</h4>
           <el-table
-ref="assignedUserTableRef"
-:data="assignedUsers"
-style="width: 100%"
-height="300px">
+            ref="assignedUserTableRef"
+            :data="assignedUsers"
+            style="width: 100%"
+            height="300px"
+          >
             <el-table-column type="selection" width="55" />
             <el-table-column prop="id" label="ID" width="80" />
             <el-table-column prop="username" label="用户账号" width="150" />
@@ -278,10 +310,12 @@ height="300px">
         <!-- 操作按钮 -->
         <div class="user-assign-actions">
           <el-button type="primary" @click="handleAddUsersToRole">
-            <el-icon><ArrowRight /></el-icon> 添加到角色
+            <el-icon><ArrowRight /></el-icon>
+            添加到角色
           </el-button>
           <el-button type="danger" @click="handleRemoveUsersFromRole">
-            <el-icon><ArrowLeft /></el-icon> 从角色移除
+            <el-icon><ArrowLeft /></el-icon>
+            从角色移除
           </el-button>
         </div>
       </div>
@@ -297,7 +331,22 @@ height="300px">
 <script setup lang="ts">
 import { ref, reactive, onMounted } from 'vue'
 import { ElMessage, ElLoading, ElMessageBox } from 'element-plus'
-import { Plus, Search, RefreshRight, View, Edit, Delete, Setting, Check, SwitchButton, ArrowRight, ArrowLeft, User, CopyDocument, ArrowDown } from '@element-plus/icons-vue'
+import {
+  Plus,
+  Search,
+  RefreshRight,
+  View,
+  Edit,
+  Delete,
+  Setting,
+  Check,
+  SwitchButton,
+  ArrowRight,
+  ArrowLeft,
+  User,
+  CopyDocument,
+  ArrowDown
+} from '@element-plus/icons-vue'
 
 // 响应式数据
 const filterForm = reactive({
@@ -376,9 +425,7 @@ const roleRules = {
     { min: 2, max: 30, message: '角色代码长度应在2-30个字符之间', trigger: 'blur' },
     { pattern: /^[a-zA-Z0-9_]+$/, message: '角色代码只能包含字母、数字和下划线', trigger: 'blur' }
   ],
-  description: [
-    { max: 100, message: '角色描述长度不能超过100个字符', trigger: 'blur' }
-  ]
+  description: [{ max: 100, message: '角色描述长度不能超过100个字符', trigger: 'blur' }]
 }
 
 // 表单引用
@@ -394,7 +441,7 @@ const permissionTreeProps = {
 const loadRoleList = async () => {
   try {
     const loading = ElLoading.service({ fullscreen: true, text: '加载中...' })
-    
+
     // 实际项目中这里会调用API获取角色数据
     // const response = await roleApi.getList({
     //   page: pagination.currentPage,
@@ -403,7 +450,7 @@ const loadRoleList = async () => {
     // })
     // roleList.value = response.data.list
     // pagination.total = response.data.total
-    
+
     // 模拟数据
     roleList.value = [
       {
@@ -437,7 +484,7 @@ const loadRoleList = async () => {
         updateTime: '2026-01-01 00:00:00'
       }
     ]
-    
+
     loading.close()
   } catch (_error) {
     ElMessage.error('加载角色列表失败')
@@ -445,12 +492,12 @@ const loadRoleList = async () => {
 }
 
 // 加载权限树
-const loadPermissionTree = async (roleId) => {
+const loadPermissionTree = async roleId => {
   try {
     // 实际项目中这里会调用API获取权限数据
     // const response = await roleApi.getPermissionTree()
     // permissionTree.value = response.data
-    
+
     // 模拟数据
     permissionTree.value = [
       {
@@ -568,7 +615,7 @@ const loadPermissionTree = async (roleId) => {
         ]
       }
     ]
-    
+
     // 加载角色已有权限
     loadRolePermissions(roleId)
   } catch (_error) {
@@ -577,18 +624,18 @@ const loadPermissionTree = async (roleId) => {
 }
 
 // 加载角色已有权限
-const loadRolePermissions = async (roleId) => {
+const loadRolePermissions = async roleId => {
   try {
     // 实际项目中这里会调用API获取角色权限
     // const response = await roleApi.getRolePermissions(roleId)
     // defaultCheckedPermissions.value = response.data.map(p => p.id)
     // selectedPermissions.value = [...defaultCheckedPermissions.value]
-    
+
     // 模拟数据
     if (roleId === '1') {
       // 超级管理员拥有所有权限
       const allPermissions = []
-      const collectPermissions = (tree) => {
+      const collectPermissions = tree => {
         tree.forEach(item => {
           if (item.code) {
             allPermissions.push(item.id)
@@ -666,7 +713,7 @@ const handleAddRole = () => {
 }
 
 // 处理查看角色
-const handleViewRole = (row) => {
+const handleViewRole = row => {
   currentRole.value = row
   Object.assign(roleForm, {
     id: row.id,
@@ -680,7 +727,7 @@ const handleViewRole = (row) => {
 }
 
 // 处理编辑角色
-const handleEditRole = (row) => {
+const handleEditRole = row => {
   currentRole.value = row
   Object.assign(roleForm, {
     id: row.id,
@@ -696,11 +743,11 @@ const handleEditRole = (row) => {
 // 保存角色
 const handleSaveRole = async () => {
   if (!roleFormRef.value) return
-  
+
   try {
     await roleFormRef.value.validate()
     savingRole.value = true
-    
+
     // 实际项目中这里会调用API保存角色
     // let response
     // if (isEditMode.value) {
@@ -708,14 +755,19 @@ const handleSaveRole = async () => {
     // } else {
     //   response = await roleApi.create(roleForm)
     // }
-    
+
     // 模拟保存成功
     setTimeout(() => {
       if (isEditMode.value) {
         // 更新现有角色
         const index = roleList.value.findIndex(r => r.id === roleForm.id)
         if (index !== -1) {
-          roleList.value[index] = { ...roleForm, permissionCount: roleList.value[index].permissionCount, createTime: roleList.value[index].createTime, updateTime: new Date().toLocaleString('zh-CN') }
+          roleList.value[index] = {
+            ...roleForm,
+            permissionCount: roleList.value[index].permissionCount,
+            createTime: roleList.value[index].createTime,
+            updateTime: new Date().toLocaleString('zh-CN')
+          }
         }
       } else {
         // 添加新角色
@@ -728,7 +780,7 @@ const handleSaveRole = async () => {
         }
         roleList.value.unshift(newRole)
       }
-      
+
       ElMessage.success(isEditMode.value ? '编辑角色成功' : '新增角色成功')
       roleDialogVisible.value = false
       savingRole.value = false
@@ -740,11 +792,11 @@ const handleSaveRole = async () => {
 }
 
 // 处理切换角色状态
-const handleToggleStatus = async (row) => {
+const handleToggleStatus = async row => {
   try {
     // 实际项目中这里会调用API切换角色状态
     // await roleApi.updateStatus(row.id, row.status === 'enabled' ? 'disabled' : 'enabled')
-    
+
     // 模拟切换成功
     row.status = row.status === 'enabled' ? 'disabled' : 'enabled'
     ElMessage.success('角色状态已更新')
@@ -754,12 +806,12 @@ const handleToggleStatus = async (row) => {
 }
 
 // 处理复制角色
-const handleCopyRole = async (row) => {
+const handleCopyRole = async row => {
   try {
     // 实际项目中这里会调用API复制角色
     // const response = await roleApi.copy(row.id)
     // roleList.value.unshift(response.data)
-    
+
     // 模拟复制成功
     const newRole = {
       ...row,
@@ -777,7 +829,7 @@ const handleCopyRole = async (row) => {
 }
 
 // 处理删除角色
-const handleDeleteRole = async (id) => {
+const handleDeleteRole = async id => {
   try {
     await ElMessageBox.confirm('确定要删除该角色吗？删除后不可恢复', '删除确认', {
       confirmButtonText: '确定',
@@ -786,7 +838,7 @@ const handleDeleteRole = async (id) => {
     })
     // 实际项目中调用API删除
     // await roleApi.delete(id)
-    
+
     // 模拟删除成功
     roleList.value = roleList.value.filter(r => r.id !== id)
     ElMessage.success('角色已删除')
@@ -798,14 +850,14 @@ const handleDeleteRole = async (id) => {
 }
 
 // 处理配置权限
-const handleConfigurePermissions = (row) => {
+const handleConfigurePermissions = row => {
   currentRole.value = row
   permissionDialogVisible.value = true
   loadPermissionTree(row.id)
 }
 
 // 处理分配用户
-const handleAssignUsers = (row) => {
+const handleAssignUsers = row => {
   currentRole.value = row
   userAssignDialogVisible.value = true
   loadUnassignedUsers()
@@ -818,7 +870,7 @@ const loadUnassignedUsers = async () => {
     // 实际项目中这里会调用API获取未分配用户
     // const response = await roleApi.getUnassignedUsers(currentRole.value.id, userAssignSearchForm)
     // unassignedUsers.value = response.data
-    
+
     // 模拟数据
     unassignedUsers.value = [
       {
@@ -842,12 +894,12 @@ const loadUnassignedUsers = async () => {
 }
 
 // 加载已分配用户
-const loadAssignedUsers = async (roleId) => {
+const loadAssignedUsers = async roleId => {
   try {
     // 实际项目中这里会调用API获取已分配用户
     // const response = await roleApi.getAssignedUsers(roleId)
     // assignedUsers.value = response.data
-    
+
     // 模拟数据
     if (roleId === '1') {
       assignedUsers.value = [
@@ -890,23 +942,23 @@ const loadAssignedUsers = async (roleId) => {
 // 添加用户到角色
 const handleAddUsersToRole = async () => {
   if (!unassignedUserTableRef.value) return
-  
+
   const selectedRows = unassignedUserTableRef.value.selection
   if (!selectedRows || selectedRows.length === 0) {
     ElMessage.warning('请选择要添加的用户')
     return
   }
-  
+
   try {
     // 实际项目中这里会调用API添加用户到角色
     // await roleApi.addUsersToRole(currentRole.value.id, selectedRows.map(user => user.id))
-    
+
     // 模拟添加成功
     selectedRows.forEach(user => {
       assignedUsers.value.push(user)
       unassignedUsers.value = unassignedUsers.value.filter(u => u.id !== user.id)
     })
-    
+
     ElMessage.success('用户添加成功')
   } catch (_error) {
     ElMessage.error('添加用户失败')
@@ -916,23 +968,23 @@ const handleAddUsersToRole = async () => {
 // 从角色移除用户
 const handleRemoveUsersFromRole = async () => {
   if (!assignedUserTableRef.value) return
-  
+
   const selectedRows = assignedUserTableRef.value.selection
   if (!selectedRows || selectedRows.length === 0) {
     ElMessage.warning('请选择要移除的用户')
     return
   }
-  
+
   try {
     // 实际项目中这里会调用API从角色移除用户
     // await roleApi.removeUsersFromRole(currentRole.value.id, selectedRows.map(user => user.id))
-    
+
     // 模拟移除成功
     selectedRows.forEach(user => {
       unassignedUsers.value.push(user)
       assignedUsers.value = assignedUsers.value.filter(u => u.id !== user.id)
     })
-    
+
     ElMessage.success('用户移除成功')
   } catch (_error) {
     ElMessage.error('移除用户失败')
@@ -958,9 +1010,9 @@ const handlePermissionCheck = (data, checked, indeterminate) => {
 // 处理全选权限
 const handleSelectAll = () => {
   if (!permissionTreeRef.value) return
-  
+
   const allPermissionIds = []
-  const collectPermissions = (tree) => {
+  const collectPermissions = tree => {
     tree.forEach(item => {
       if (item.code) {
         allPermissionIds.push(item.id)
@@ -971,7 +1023,7 @@ const handleSelectAll = () => {
     })
   }
   collectPermissions(permissionTree.value)
-  
+
   permissionTreeRef.value.setCheckedKeys(allPermissionIds)
   selectedPermissions.value = [...allPermissionIds]
 }
@@ -979,7 +1031,7 @@ const handleSelectAll = () => {
 // 处理清空权限
 const handleClearAll = () => {
   if (!permissionTreeRef.value) return
-  
+
   permissionTreeRef.value.setCheckedKeys([])
   selectedPermissions.value = []
 }
@@ -987,22 +1039,22 @@ const handleClearAll = () => {
 // 处理保存权限
 const handleSavePermissions = async () => {
   if (!permissionTreeRef.value) return
-  
+
   try {
     savingPermissions.value = true
     const checkedKeys = permissionTreeRef.value.getCheckedKeys()
     const halfCheckedKeys = permissionTreeRef.value.getHalfCheckedKeys()
     const allPermissionIds = [...checkedKeys, ...halfCheckedKeys]
-    
+
     // 调用API保存权限
     // await roleApi.updatePermissions(currentRole.value.id, allPermissionIds)
-    
+
     // 模拟保存成功
     await new Promise(resolve => setTimeout(resolve, 500))
-    
+
     ElMessage.success('权限配置保存成功')
     permissionDialogVisible.value = false
-    
+
     // 更新角色权限数量
     const index = roleList.value.findIndex(r => r.id === currentRole.value.id)
     if (index !== -1) {
@@ -1016,13 +1068,13 @@ const handleSavePermissions = async () => {
 }
 
 // 分页大小变化
-const handleSizeChange = (size) => {
+const handleSizeChange = size => {
   pagination.pageSize = size
   handleSearch()
 }
 
 // 当前页变化
-const handleCurrentChange = (current) => {
+const handleCurrentChange = current => {
   pagination.currentPage = current
   handleSearch()
 }

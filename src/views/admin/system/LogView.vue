@@ -5,13 +5,16 @@
       <h2 class="page-title">操作日志</h2>
       <div class="header-actions">
         <el-button type="warning" @click="handleClearLogs">
-          <el-icon><Delete /></el-icon> 清理日志
+          <el-icon><Delete /></el-icon>
+          清理日志
         </el-button>
         <el-button type="info" @click="handleViewStatistics">
-          <el-icon><DataAnalysis /></el-icon> 统计分析
+          <el-icon><DataAnalysis /></el-icon>
+          统计分析
         </el-button>
         <el-button type="primary" @click="handleExportLog">
-          <el-icon><Download /></el-icon> 导出日志
+          <el-icon><Download /></el-icon>
+          导出日志
         </el-button>
       </div>
     </div>
@@ -53,10 +56,12 @@
         </el-form-item>
         <el-form-item>
           <el-button type="primary" @click="handleSearch">
-            <el-icon><Search /></el-icon> 搜索
+            <el-icon><Search /></el-icon>
+            搜索
           </el-button>
           <el-button @click="handleReset">
-            <el-icon><RefreshRight /></el-icon> 重置
+            <el-icon><RefreshRight /></el-icon>
+            重置
           </el-button>
         </el-form-item>
       </el-form>
@@ -85,26 +90,25 @@
           </template>
         </el-table-column>
         <el-table-column prop="ipAddress" label="IP地址" width="150" />
-        <el-table-column
-prop="userAgent"
-label="用户代理"
-min-width="200"
-show-overflow-tooltip />
+        <el-table-column prop="userAgent" label="用户代理" min-width="200" show-overflow-tooltip />
         <el-table-column prop="operationTime" label="操作时间" width="180" />
         <el-table-column label="操作" width="180" fixed="right">
           <template #default="scope">
             <div class="action-buttons">
               <el-dropdown class="action-dropdown">
                 <el-button size="small" class="action-btn">
-                  操作 <el-icon class="el-icon--right"><ArrowDown /></el-icon>
+                  操作
+                  <el-icon class="el-icon--right"><ArrowDown /></el-icon>
                 </el-button>
                 <template #dropdown>
                   <el-dropdown-menu>
                     <el-dropdown-item @click="handleViewLog(scope.row)">
-                      <el-icon><View /></el-icon> 查看详情
+                      <el-icon><View /></el-icon>
+                      查看详情
                     </el-dropdown-item>
                     <el-dropdown-item @click="handleCopyLog(scope.row.id)">
-                      <el-icon><DocumentCopy /></el-icon> 复制日志
+                      <el-icon><DocumentCopy /></el-icon>
+                      复制日志
                     </el-dropdown-item>
                   </el-dropdown-menu>
                 </template>
@@ -129,29 +133,33 @@ show-overflow-tooltip />
     </el-card>
 
     <!-- 日志详情对话框 -->
-    <el-dialog
-      v-model="logDetailDialogVisible"
-      title="日志详情"
-      width="800px"
-    >
+    <el-dialog v-model="logDetailDialogVisible" title="日志详情" width="800px">
       <div class="log-detail">
         <el-descriptions :column="2" border>
           <el-descriptions-item label="日志ID">{{ currentLog.id }}</el-descriptions-item>
           <el-descriptions-item label="操作用户">{{ currentLog.username }}</el-descriptions-item>
-          <el-descriptions-item label="操作类型">{{ getOperationTypeName(currentLog.operationType) }}</el-descriptions-item>
+          <el-descriptions-item label="操作类型">
+            {{ getOperationTypeName(currentLog.operationType) }}
+          </el-descriptions-item>
           <el-descriptions-item label="操作模块">{{ currentLog.module }}</el-descriptions-item>
-          <el-descriptions-item label="操作内容" :span="2">{{ currentLog.operation }}</el-descriptions-item>
-          <el-descriptions-item label="操作结果">{{ currentLog.result === 'success' ? '成功' : '失败' }}</el-descriptions-item>
-          <el-descriptions-item label="错误信息">{{ currentLog.errorMessage || '-' }}</el-descriptions-item>
+          <el-descriptions-item label="操作内容" :span="2">
+            {{ currentLog.operation }}
+          </el-descriptions-item>
+          <el-descriptions-item label="操作结果">
+            {{ currentLog.result === 'success' ? '成功' : '失败' }}
+          </el-descriptions-item>
+          <el-descriptions-item label="错误信息">
+            {{ currentLog.errorMessage || '-' }}
+          </el-descriptions-item>
           <el-descriptions-item label="IP地址">{{ currentLog.ipAddress }}</el-descriptions-item>
-          <el-descriptions-item label="操作时间">{{ currentLog.operationTime }}</el-descriptions-item>
-          <el-descriptions-item label="用户代理" :span="2">{{ currentLog.userAgent }}</el-descriptions-item>
+          <el-descriptions-item label="操作时间">
+            {{ currentLog.operationTime }}
+          </el-descriptions-item>
+          <el-descriptions-item label="用户代理" :span="2">
+            {{ currentLog.userAgent }}
+          </el-descriptions-item>
           <el-descriptions-item label="请求参数" :span="2">
-            <el-popover
-              placement="top"
-              width="600"
-              trigger="click"
-            >
+            <el-popover placement="top" width="600" trigger="click">
               <template #reference>
                 <el-button type="primary" size="small">查看请求参数</el-button>
               </template>
@@ -159,11 +167,7 @@ show-overflow-tooltip />
             </el-popover>
           </el-descriptions-item>
           <el-descriptions-item label="响应数据" :span="2">
-            <el-popover
-              placement="top"
-              width="600"
-              trigger="click"
-            >
+            <el-popover placement="top" width="600" trigger="click">
               <template #reference>
                 <el-button type="primary" size="small">查看响应数据</el-button>
               </template>
@@ -187,7 +191,7 @@ show-overflow-tooltip />
             <template #header>
               <span>操作类型分布</span>
             </template>
-            <div ref="operationChartRef" style="height: 280px"/>
+            <div ref="operationChartRef" style="height: 280px" />
           </el-card>
         </el-col>
         <el-col :span="12">
@@ -195,7 +199,7 @@ show-overflow-tooltip />
             <template #header>
               <span>操作趋势（近7天）</span>
             </template>
-            <div ref="trendChartRef" style="height: 280px"/>
+            <div ref="trendChartRef" style="height: 280px" />
           </el-card>
         </el-col>
       </el-row>
@@ -211,7 +215,15 @@ show-overflow-tooltip />
               <el-table-column prop="operationCount" label="操作次数" sortable />
               <el-table-column prop="successRate" label="成功率">
                 <template #default="scope">
-                  <el-tag :type="scope.row.successRate >= 90 ? 'success' : scope.row.successRate >= 70 ? 'warning' : 'danger'">
+                  <el-tag
+                    :type="
+                      scope.row.successRate >= 90
+                        ? 'success'
+                        : scope.row.successRate >= 70
+                          ? 'warning'
+                          : 'danger'
+                    "
+                  >
                     {{ scope.row.successRate }}%
                   </el-tag>
                 </template>
@@ -227,7 +239,15 @@ show-overflow-tooltip />
 
 <script setup lang="ts">
 import { ref, reactive, onMounted, nextTick } from 'vue'
-import { Search, RefreshRight, Delete, Download, DataAnalysis, View, DocumentCopy } from '@element-plus/icons-vue'
+import {
+  Search,
+  RefreshRight,
+  Delete,
+  Download,
+  DataAnalysis,
+  View,
+  DocumentCopy
+} from '@element-plus/icons-vue'
 import { ElMessage } from 'element-plus'
 import * as echarts from 'echarts'
 
@@ -286,7 +306,7 @@ const trendChartRef = ref(null)
 const userRankData = ref([])
 
 // 获取操作类型标签类型
-const getOperationTypeTagType = (operationType) => {
+const getOperationTypeTagType = operationType => {
   const typeMap = {
     add: 'success',
     edit: 'warning',
@@ -299,7 +319,7 @@ const getOperationTypeTagType = (operationType) => {
 }
 
 // 获取操作类型名称
-const getOperationTypeName = (operationType) => {
+const getOperationTypeName = operationType => {
   const nameMap = {
     add: '新增',
     edit: '编辑',
@@ -324,7 +344,7 @@ const loadLogList = async () => {
     // })
     // logList.value = response.data.list
     // pagination.total = response.data.total
-    
+
     // 模拟数据
     logList.value = [
       {
@@ -336,7 +356,8 @@ const loadLogList = async () => {
         result: 'success',
         errorMessage: '',
         ipAddress: '127.0.0.1',
-        userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+        userAgent:
+          'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
         operationTime: '2026-02-08 14:30:00',
         requestParams: {
           username: 'admin',
@@ -364,7 +385,8 @@ const loadLogList = async () => {
         result: 'success',
         errorMessage: '',
         ipAddress: '127.0.0.1',
-        userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+        userAgent:
+          'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
         operationTime: '2026-02-08 14:35:00',
         requestParams: {
           username: 'user1',
@@ -391,7 +413,8 @@ const loadLogList = async () => {
         result: 'success',
         errorMessage: '',
         ipAddress: '127.0.0.1',
-        userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+        userAgent:
+          'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
         operationTime: '2026-02-08 14:40:00',
         requestParams: {
           id: '2',
@@ -421,7 +444,8 @@ const loadLogList = async () => {
         result: 'success',
         errorMessage: '',
         ipAddress: '127.0.0.1',
-        userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+        userAgent:
+          'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
         operationTime: '2026-02-08 14:45:00',
         requestParams: {
           page: 1,
@@ -446,7 +470,8 @@ const loadLogList = async () => {
         result: 'failure',
         errorMessage: '菜单存在子菜单，无法删除',
         ipAddress: '127.0.0.1',
-        userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+        userAgent:
+          'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
         operationTime: '2026-02-08 14:50:00',
         requestParams: {
           id: '3'
@@ -457,8 +482,7 @@ const loadLogList = async () => {
         }
       }
     ]
-  } catch (_error) {
-  }
+  } catch (_error) {}
 }
 
 // 搜索
@@ -480,13 +504,13 @@ const handleReset = () => {
 }
 
 // 处理查看日志
-const handleViewLog = (row) => {
+const handleViewLog = row => {
   currentLog.value = row
   logDetailDialogVisible.value = true
 }
 
 // 处理复制日志
-const handleCopyLog = (id) => {
+const handleCopyLog = id => {
   // 实际项目中这里会复制日志信息到剪贴板
   // 模拟复制成功
   ElMessage.success('日志已复制到剪贴板')
@@ -496,12 +520,20 @@ const handleCopyLog = (id) => {
 const handleExportLog = () => {
   try {
     // 导出为CSV文件
-    const headers = ['id', 'username', 'operation', 'method', 'url', 'ip', 'status', 'duration', 'createTime']
+    const headers = [
+      'id',
+      'username',
+      'operation',
+      'method',
+      'url',
+      'ip',
+      'status',
+      'duration',
+      'createTime'
+    ]
     const csv = [
       headers.join(','),
-      ...logList.value.map(row => 
-        headers.map(h => JSON.stringify(row[h] ?? '')).join(',')
-      )
+      ...logList.value.map(row => headers.map(h => JSON.stringify(row[h] ?? '')).join(','))
     ].join('\n')
     const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' })
     const url = URL.createObjectURL(blob)
@@ -510,7 +542,7 @@ const handleExportLog = () => {
     link.download = `操作日志_${new Date().toISOString().split('T')[0]}.csv`
     link.click()
     URL.revokeObjectURL(url)
-    
+
     ElMessage.success('日志导出成功')
   } catch (_error) {
     ElMessage.error('导出日志失败')
@@ -522,7 +554,7 @@ const handleClearLogs = async () => {
   try {
     // 实际项目中这里会调用API清理日志
     // await request.delete('/log/clear')
-    
+
     // 模拟清理成功
     ElMessage.success('日志清理成功')
   } catch (_error) {
@@ -544,26 +576,28 @@ const initCharts = () => {
   operationChart.setOption({
     tooltip: { trigger: 'item', formatter: '{b}: {c} ({d}%)' },
     legend: { orient: 'vertical', left: 'left' },
-    series: [{
-      type: 'pie',
-      radius: ['40%', '70%'],
-      avoidLabelOverlap: false,
-      itemStyle: { borderRadius: 10, borderColor: '#fff', borderWidth: 2 },
-      label: { show: false, position: 'center' },
-      emphasis: {
-        label: { show: true, fontSize: 16, fontWeight: 'bold' }
-      },
-      labelLine: { show: false },
-      data: [
-        { value: 1048, name: '新增', itemStyle: { color: '#67C23A' } },
-        { value: 735, name: '编辑', itemStyle: { color: '#E6A23C' } },
-        { value: 580, name: '删除', itemStyle: { color: '#F56C6C' } },
-        { value: 484, name: '查询', itemStyle: { color: '#409EFF' } },
-        { value: 300, name: '登录', itemStyle: { color: '#909399' } }
-      ]
-    }]
+    series: [
+      {
+        type: 'pie',
+        radius: ['40%', '70%'],
+        avoidLabelOverlap: false,
+        itemStyle: { borderRadius: 10, borderColor: '#fff', borderWidth: 2 },
+        label: { show: false, position: 'center' },
+        emphasis: {
+          label: { show: true, fontSize: 16, fontWeight: 'bold' }
+        },
+        labelLine: { show: false },
+        data: [
+          { value: 1048, name: '新增', itemStyle: { color: '#67C23A' } },
+          { value: 735, name: '编辑', itemStyle: { color: '#E6A23C' } },
+          { value: 580, name: '删除', itemStyle: { color: '#F56C6C' } },
+          { value: 484, name: '查询', itemStyle: { color: '#409EFF' } },
+          { value: 300, name: '登录', itemStyle: { color: '#909399' } }
+        ]
+      }
+    ]
   })
-  
+
   // 趋势图
   const trendChart = echarts.init(trendChartRef.value)
   const dates = []
@@ -583,40 +617,62 @@ const initCharts = () => {
       data: dates
     },
     yAxis: { type: 'value' },
-    series: [{
-      name: '操作次数',
-      type: 'line',
-      smooth: true,
-      areaStyle: {
-        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-          { offset: 0, color: 'rgba(64, 158, 255, 0.5)' },
-          { offset: 1, color: 'rgba(64, 158, 255, 0.1)' }
-        ])
-      },
-      lineStyle: { color: '#409EFF', width: 2 },
-      itemStyle: { color: '#409EFF' },
-      data: values
-    }]
+    series: [
+      {
+        name: '操作次数',
+        type: 'line',
+        smooth: true,
+        areaStyle: {
+          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+            { offset: 0, color: 'rgba(64, 158, 255, 0.5)' },
+            { offset: 1, color: 'rgba(64, 158, 255, 0.1)' }
+          ])
+        },
+        lineStyle: { color: '#409EFF', width: 2 },
+        itemStyle: { color: '#409EFF' },
+        data: values
+      }
+    ]
   })
-  
+
   // 用户排行数据
   userRankData.value = [
-    { username: 'admin', operationCount: 156, successRate: 98, lastOperation: '2026-02-13 10:30:00' },
-    { username: 'user1', operationCount: 89, successRate: 95, lastOperation: '2026-02-13 09:15:00' },
-    { username: 'user2', operationCount: 45, successRate: 88, lastOperation: '2026-02-12 16:45:00' },
-    { username: 'user3', operationCount: 32, successRate: 75, lastOperation: '2026-02-12 14:20:00' },
+    {
+      username: 'admin',
+      operationCount: 156,
+      successRate: 98,
+      lastOperation: '2026-02-13 10:30:00'
+    },
+    {
+      username: 'user1',
+      operationCount: 89,
+      successRate: 95,
+      lastOperation: '2026-02-13 09:15:00'
+    },
+    {
+      username: 'user2',
+      operationCount: 45,
+      successRate: 88,
+      lastOperation: '2026-02-12 16:45:00'
+    },
+    {
+      username: 'user3',
+      operationCount: 32,
+      successRate: 75,
+      lastOperation: '2026-02-12 14:20:00'
+    },
     { username: 'user4', operationCount: 28, successRate: 92, lastOperation: '2026-02-11 11:00:00' }
   ]
 }
 
 // 分页大小变化
-const handleSizeChange = (size) => {
+const handleSizeChange = size => {
   pagination.pageSize = size
   handleSearch()
 }
 
 // 当前页变化
-const handleCurrentChange = (current) => {
+const handleCurrentChange = current => {
   pagination.currentPage = current
   handleSearch()
 }

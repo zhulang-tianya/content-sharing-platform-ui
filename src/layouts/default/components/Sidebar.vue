@@ -4,17 +4,14 @@
       <div class="brand">
         <div class="brand-icon">
           <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect
-width="32"
-height="32"
-rx="8"
-fill="currentColor"/>
+            <rect width="32" height="32" rx="8" fill="currentColor" />
             <path
-d="M10 16L14 20L22 12"
-stroke="white"
-stroke-width="2.5"
-stroke-linecap="round"
-stroke-linejoin="round"/>
+              d="M10 16L14 20L22 12"
+              stroke="white"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
           </svg>
         </div>
         <transition name="brand-text">
@@ -28,8 +25,8 @@ stroke-linejoin="round"/>
         <ul class="menu-list">
           <li v-for="item in menus" :key="item.path" class="menu-item">
             <template v-if="item.children && item.children.length">
-              <div 
-                class="menu-title" 
+              <div
+                class="menu-title"
                 :class="{ 'is-active': isMenuActive(item) }"
                 @click="toggleSubmenu(item.path)"
               >
@@ -40,16 +37,20 @@ stroke-linejoin="round"/>
                   <span v-if="!collapsed" class="menu-text">{{ item.name }}</span>
                 </transition>
                 <transition name="fade">
-                  <el-icon v-if="!collapsed" class="menu-arrow" :class="{ 'is-open': openMenus.includes(item.path) }">
+                  <el-icon
+                    v-if="!collapsed"
+                    class="menu-arrow"
+                    :class="{ 'is-open': openMenus.includes(item.path) }"
+                  >
                     <ArrowRight />
                   </el-icon>
                 </transition>
               </div>
               <transition name="submenu">
                 <ul v-if="!collapsed && openMenus.includes(item.path)" class="submenu-list">
-                  <li 
-                    v-for="child in item.children" 
-                    :key="child.path" 
+                  <li
+                    v-for="child in item.children"
+                    :key="child.path"
                     class="submenu-item"
                     :class="{ 'is-active': activeMenu === child.path }"
                     @click="navigateTo(child.path)"
@@ -67,8 +68,8 @@ stroke-linejoin="round"/>
               </transition>
             </template>
             <template v-else>
-              <div 
-                class="menu-title" 
+              <div
+                class="menu-title"
                 :class="{ 'is-active': activeMenu === item.path }"
                 @click="navigateTo(item.path)"
               >
@@ -78,7 +79,7 @@ stroke-linejoin="round"/>
                 <transition name="fade">
                   <span v-if="!collapsed" class="menu-text">{{ item.name }}</span>
                 </transition>
-                <div v-if="!collapsed" class="menu-arrow-placeholder"/>
+                <div v-if="!collapsed" class="menu-arrow-placeholder" />
               </div>
             </template>
           </li>
@@ -103,7 +104,19 @@ stroke-linejoin="round"/>
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { ArrowRight, User, UserFilled, Menu, Menu as MenuIcon, DataAnalysis, DocumentCopy, Operation, Bell, House, Setting } from '@element-plus/icons-vue'
+import {
+  ArrowRight,
+  User,
+  UserFilled,
+  Menu,
+  Menu as MenuIcon,
+  DataAnalysis,
+  DocumentCopy,
+  Operation,
+  Bell,
+  House,
+  Setting
+} from '@element-plus/icons-vue'
 
 export interface MenuItem {
   path: string
@@ -149,17 +162,17 @@ function toggleSubmenu(path: string) {
 
 function getChildIcon(child: MenuItem): any {
   const iconMap: Record<string, any> = {
-    '用户管理': UserFilled,
-    '角色管理': User,
-    '菜单管理': MenuIcon,
-    '字典管理': DocumentCopy,
-    '操作日志': Operation,
-    '内容管理': DataAnalysis,
-    '分类管理': Menu,
-    '统计分析': DataAnalysis,
-    '仪表盘': House,
-    '系统管理': Setting,
-    '通知中心': Bell
+    用户管理: UserFilled,
+    角色管理: User,
+    菜单管理: MenuIcon,
+    字典管理: DocumentCopy,
+    操作日志: Operation,
+    内容管理: DataAnalysis,
+    分类管理: Menu,
+    统计分析: DataAnalysis,
+    仪表盘: House,
+    系统管理: Setting,
+    通知中心: Bell
   }
   return iconMap[child.name] || Menu
 }
@@ -170,7 +183,7 @@ function navigateTo(path: string) {
 
 watch(
   () => route.path,
-  (path) => {
+  path => {
     props.menus.forEach(item => {
       if (item.children) {
         const hasActiveChild = item.children.some(child => child.path === path)
@@ -422,7 +435,7 @@ watch(
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
   border-radius: 10px;
   border-left: 4px solid rgba(64, 158, 255, 0.4);
-  box-shadow: 
+  box-shadow:
     inset 0 2px 8px rgba(0, 0, 0, 0.2),
     0 4px 16px rgba(0, 0, 0, 0.15);
   overflow: hidden;
@@ -475,7 +488,7 @@ watch(
   &:hover {
     background: linear-gradient(135deg, rgba(64, 158, 255, 0.12), rgba(64, 158, 255, 0.05));
     color: #ffffff;
-    box-shadow: 
+    box-shadow:
       0 3px 12px rgba(64, 158, 255, 0.2),
       inset 0 1px 0 rgba(255, 255, 255, 0.05);
     transform: translateX(4px);
@@ -488,7 +501,7 @@ watch(
   .submenu-item.is-active & {
     background: linear-gradient(135deg, rgba(64, 158, 255, 0.18), rgba(51, 126, 204, 0.12));
     color: #ffffff;
-    box-shadow: 
+    box-shadow:
       0 4px 16px rgba(64, 158, 255, 0.25),
       inset 0 1px 0 rgba(255, 255, 255, 0.1);
     transform: translateX(8px);
@@ -540,7 +553,7 @@ watch(
   position: relative;
   z-index: 1;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 
+  box-shadow:
     0 2px 6px rgba(0, 0, 0, 0.2),
     inset 0 1px 0 rgba(255, 255, 255, 0.05);
   color: #808080;
@@ -548,7 +561,7 @@ watch(
   &:hover {
     color: $primary-color;
     transform: scale(1.1);
-    box-shadow: 
+    box-shadow:
       0 4px 12px rgba(64, 158, 255, 0.3),
       inset 0 1px 0 rgba(255, 255, 255, 0.1);
   }
@@ -557,7 +570,7 @@ watch(
     background: linear-gradient(135deg, rgba(64, 158, 255, 0.2), rgba(51, 126, 204, 0.15));
     color: $primary-color;
     transform: scale(1.15);
-    box-shadow: 
+    box-shadow:
       0 4px 16px rgba(64, 158, 255, 0.4),
       inset 0 1px 0 rgba(255, 255, 255, 0.15);
     border-color: rgba(64, 158, 255, 0.3);

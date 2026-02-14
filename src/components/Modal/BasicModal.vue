@@ -80,17 +80,17 @@ const props = withDefaults(defineProps<ModalProps>(), {
 
 const emit = defineEmits<{
   'update:modelValue': [value: boolean]
-  'confirm': []
-  'cancel': []
-  'open': []
-  'opened': []
-  'close': []
-  'closed': []
+  confirm: []
+  cancel: []
+  open: []
+  opened: []
+  close: []
+  closed: []
 }>()
 
 const visible = computed({
   get: () => props.modelValue,
-  set: (val) => emit('update:modelValue', val)
+  set: val => emit('update:modelValue', val)
 })
 
 function handleBeforeClose(done: () => void) {

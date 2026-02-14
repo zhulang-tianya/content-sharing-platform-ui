@@ -1,9 +1,5 @@
 <template>
-  <el-icon
-:size="size"
-:color="color"
-:class="iconClass"
-@click="handleClick">
+  <el-icon :size="size" :color="color" :class="iconClass" @click="handleClick">
     <component :is="iconComponent" />
   </el-icon>
 </template>

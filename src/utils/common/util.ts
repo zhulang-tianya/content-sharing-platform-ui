@@ -1,6 +1,13 @@
 import { ref, watch, unref } from 'vue'
 import { isObject, isArray } from './is'
-import type { TargetContext, Recordable, TimeoutHandle, Fn, FnWithStop, ComponentRef } from '@/types/global'
+import type {
+  TargetContext,
+  Recordable,
+  TimeoutHandle,
+  Fn,
+  FnWithStop,
+  ComponentRef
+} from '@/types/global'
 
 export function openWindow(
   url: string,
@@ -22,7 +29,7 @@ export function openWindow(
 export function getDynamicProps<T extends Record<string, unknown>>(props: T): Partial<T> {
   const ret: Recordable = {}
 
-  Object.keys(props).map((key) => {
+  Object.keys(props).map(key => {
     ret[key] = unref(props[key])
   })
 
@@ -33,9 +40,10 @@ export function deepMerge<T extends Record<string, any>>(src: T = {} as T, targe
   const result = { ...src } as Record<string, any>
   for (const key in target) {
     if (Object.prototype.hasOwnProperty.call(target, key)) {
-      result[key] = isObject(result[key]) && isObject(target[key]) 
-        ? deepMerge(result[key], target[key]) 
-        : target[key]
+      result[key] =
+        isObject(result[key]) && isObject(target[key])
+          ? deepMerge(result[key], target[key])
+          : target[key]
     }
   }
   return result as T
@@ -47,7 +55,7 @@ export function deepClone<T>(source: T): T {
   }
 
   if (isArray(source)) {
-    return source.map((item) => deepClone(item)) as T
+    return source.map(item => deepClone(item)) as T
   }
 
   const target: Recordable = {}
@@ -68,7 +76,7 @@ export function debounce<T extends (...args: any[]) => any>(
   delay: number = 300
 ): (...args: Parameters<T>) => ReturnType<T> | void {
   let timer: TimeoutHandle | null = null
-  
+
   return function (this: any, ...args: Parameters<T>) {
     if (timer) {
       clearTimeout(timer)
@@ -85,7 +93,7 @@ export function throttle<T extends (...args: any[]) => any>(
   delay: number = 300
 ): (...args: Parameters<T>) => ReturnType<T> | void {
   let lastTime = 0
-  
+
   return function (this: any, ...args: Parameters<T>) {
     const now = Date.now()
     if (now - lastTime >= delay) {
@@ -121,7 +129,7 @@ export function uuid(): string {
 }
 
 export function sleep(timeout: number): Promise<void> {
-  return new Promise((resolve) => {
+  return new Promise(resolve => {
     setTimeout(resolve, timeout)
   })
 }

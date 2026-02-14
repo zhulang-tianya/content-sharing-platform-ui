@@ -32,7 +32,7 @@ export function removeCache(key: string) {
 
 export function clearCache() {
   const keys = Object.keys(localStorage)
-  keys.forEach((key) => {
+  keys.forEach(key => {
     if (key.startsWith(cacheKey)) {
       localStorage.removeItem(key)
     }
@@ -60,7 +60,7 @@ export function removeSession(key: string) {
 
 export function clearSession() {
   const keys = Object.keys(sessionStorage)
-  keys.forEach((key) => {
+  keys.forEach(key => {
     if (key.startsWith(cacheKey)) {
       sessionStorage.removeItem(key)
     }

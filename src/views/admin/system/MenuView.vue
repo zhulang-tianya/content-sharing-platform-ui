@@ -5,13 +5,16 @@
       <h2 class="page-title">菜单管理</h2>
       <div class="header-actions">
         <el-button type="success" @click="handleExportMenu">
-          <el-icon><Download /></el-icon> 导出
+          <el-icon><Download /></el-icon>
+          导出
         </el-button>
         <el-button type="info" @click="handleImportMenu">
-          <el-icon><Upload /></el-icon> 导入
+          <el-icon><Upload /></el-icon>
+          导入
         </el-button>
         <el-button type="primary" @click="handleAddMenu">
-          <el-icon><Plus /></el-icon> 新增菜单
+          <el-icon><Plus /></el-icon>
+          新增菜单
         </el-button>
       </div>
     </div>
@@ -19,12 +22,13 @@
     <!-- 主容器 -->
     <div class="menu-container">
       <!-- 左侧菜单树 -->
-      <el-card class="menu-tree-card" shadow="hover" style="width: 300px;">
+      <el-card class="menu-tree-card" shadow="hover" style="width: 300px">
         <template #header>
           <div class="card-header">
             <span>菜单列表</span>
             <el-button link @click="refreshMenuTree">
-              <el-icon><Refresh /></el-icon> 刷新
+              <el-icon><Refresh /></el-icon>
+              刷新
             </el-button>
           </div>
         </template>
@@ -43,7 +47,11 @@
                 <component :is="iconMap[data.icon]" />
               </el-icon>
               <span class="menu-name">{{ data.name }}</span>
-              <el-tag :type="data.status === 'enabled' ? 'success' : 'danger'" size="small" class="menu-status">
+              <el-tag
+                :type="data.status === 'enabled' ? 'success' : 'danger'"
+                size="small"
+                class="menu-status"
+              >
                 {{ data.status === 'enabled' ? '启用' : '禁用' }}
               </el-tag>
             </div>
@@ -52,17 +60,13 @@
       </el-card>
 
       <!-- 右侧菜单详情 -->
-      <el-card class="menu-detail-card" shadow="hover" style="flex: 1; margin-left: 20px;">
+      <el-card class="menu-detail-card" shadow="hover" style="flex: 1; margin-left: 20px">
         <template #header>
           <div class="card-header">
             <span>{{ currentMenu.id ? '编辑菜单' : '新增菜单' }}</span>
           </div>
         </template>
-        <el-form
-ref="menuFormRef"
-:model="menuForm"
-:rules="menuRules"
-label-width="120px">
+        <el-form ref="menuFormRef" :model="menuForm" :rules="menuRules" label-width="120px">
           <!-- 菜单基本信息 -->
           <el-form-item label="菜单名称" prop="name">
             <el-input v-model="menuForm.name" placeholder="请输入菜单名称" />
@@ -76,7 +80,11 @@ label-width="120px">
           </el-form-item>
 
           <el-form-item label="父级菜单" prop="parentId">
-            <el-select v-model="menuForm.parentId" placeholder="请选择父级菜单" popper-append-to-body>
+            <el-select
+              v-model="menuForm.parentId"
+              placeholder="请选择父级菜单"
+              popper-append-to-body
+            >
               <el-option label="顶级菜单" value="0" />
               <el-option
                 v-for="menu in flatMenuList"
@@ -105,11 +113,7 @@ label-width="120px">
           </el-form-item>
 
           <el-form-item label="排序" prop="sort">
-            <el-input-number
-v-model="menuForm.sort"
-:min="0"
-:max="999"
-:step="1" />
+            <el-input-number v-model="menuForm.sort" :min="0" :max="999" :step="1" />
           </el-form-item>
 
           <el-form-item label="状态" prop="status">
@@ -129,12 +133,8 @@ v-model="menuForm.sort"
           </el-form-item>
 
           <el-form-item>
-            <el-button type="primary" :loading="submitting" @click="handleSubmit">
-              保存
-            </el-button>
-            <el-button @click="handleCancel">
-              取消
-            </el-button>
+            <el-button type="primary" :loading="submitting" @click="handleSubmit">保存</el-button>
+            <el-button @click="handleCancel">取消</el-button>
             <el-button v-if="currentMenu.id" type="danger" @click="handleDeleteMenu">
               删除
             </el-button>
@@ -154,22 +154,28 @@ v-model="menuForm.sort"
       <template #dropdown>
         <el-dropdown-menu>
           <el-dropdown-item command="add">
-            <el-icon><Plus /></el-icon> 新增子菜单
+            <el-icon><Plus /></el-icon>
+            新增子菜单
           </el-dropdown-item>
           <el-dropdown-item command="edit">
-            <el-icon><Edit /></el-icon> 编辑
+            <el-icon><Edit /></el-icon>
+            编辑
           </el-dropdown-item>
           <el-dropdown-item command="copy">
-            <el-icon><DocumentCopy /></el-icon> 复制
+            <el-icon><DocumentCopy /></el-icon>
+            复制
           </el-dropdown-item>
           <el-dropdown-item command="moveUp">
-            <el-icon><Top /></el-icon> 上移
+            <el-icon><Top /></el-icon>
+            上移
           </el-dropdown-item>
           <el-dropdown-item command="moveDown">
-            <el-icon><Bottom /></el-icon> 下移
+            <el-icon><Bottom /></el-icon>
+            下移
           </el-dropdown-item>
           <el-dropdown-item divided command="delete">
-            <el-icon><Delete /></el-icon> 删除
+            <el-icon><Delete /></el-icon>
+            删除
           </el-dropdown-item>
         </el-dropdown-menu>
       </template>
@@ -179,7 +185,20 @@ v-model="menuForm.sort"
 
 <script setup lang="ts">
 import { ref, reactive, onMounted } from 'vue'
-import { Plus, Refresh, Download, Upload, House, Setting, User, Avatar, Menu, DataAnalysis, DocumentCopy, Operation } from '@element-plus/icons-vue'
+import {
+  Plus,
+  Refresh,
+  Download,
+  Upload,
+  House,
+  Setting,
+  User,
+  Avatar,
+  Menu,
+  DataAnalysis,
+  DocumentCopy,
+  Operation
+} from '@element-plus/icons-vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
 // 响应式数据
@@ -198,18 +217,18 @@ const treeProps = {
 
 // 图标映射
 const iconMap = {
-  'House': House,
-  'Setting': Setting,
-  'User': User,
-  'Avatar': Avatar,
-  'Menu': Menu,
-  'DataAnalysis': DataAnalysis,
-  'DocumentCopy': DocumentCopy,
-  'Operation': Operation,
-  'Download': Download,
-  'Upload': Upload,
-  'Plus': Plus,
-  'Refresh': Refresh
+  House: House,
+  Setting: Setting,
+  User: User,
+  Avatar: Avatar,
+  Menu: Menu,
+  DataAnalysis: DataAnalysis,
+  DocumentCopy: DocumentCopy,
+  Operation: Operation,
+  Download: Download,
+  Upload: Upload,
+  Plus: Plus,
+  Refresh: Refresh
 }
 
 // 响应式数据
@@ -237,12 +256,8 @@ const menuRules: FormRules = {
     { required: true, message: '请输入菜单名称', trigger: 'blur' },
     { min: 1, max: 50, message: '菜单名称长度应在1-50个字符之间', trigger: 'blur' }
   ],
-  path: [
-    { required: true, message: '请输入路由地址', trigger: 'blur' }
-  ],
-  component: [
-    { required: true, message: '请输入组件路径', trigger: 'blur' }
-  ],
+  path: [{ required: true, message: '请输入路由地址', trigger: 'blur' }],
+  component: [{ required: true, message: '请输入组件路径', trigger: 'blur' }],
   sort: [
     { required: true, message: '请输入排序值', trigger: 'blur' },
     { type: 'number', message: '排序值必须为数字', trigger: 'blur' }
@@ -263,8 +278,8 @@ const flattenMenu = (menuList, parentPath = '') => {
 }
 
 // 获取菜单完整路径
-const getMenuPath = (menu) => {
-  const getPath = (currentMenu) => {
+const getMenuPath = menu => {
+  const getPath = currentMenu => {
     if (!currentMenu.parentId || currentMenu.parentId === '0') {
       return currentMenu.name
     }
@@ -283,7 +298,7 @@ const loadMenuTree = async () => {
     // 实际项目中这里会调用API获取菜单数据
     // const response = await request.get('/menu/list')
     // menuTree.value = response.data
-    
+
     // 模拟数据
     menuTree.value = [
       {
@@ -364,12 +379,11 @@ const loadMenuTree = async () => {
         ]
       }
     ]
-    
+
     // 重置扁平化菜单列表
     flatMenuList.value = []
     flattenMenu(menuTree.value)
-  } catch (_error) {
-  }
+  } catch (_error) {}
 }
 
 // 刷新菜单树
@@ -378,7 +392,7 @@ const refreshMenuTree = () => {
 }
 
 // 处理节点点击
-const handleNodeClick = (data) => {
+const handleNodeClick = data => {
   currentMenu.value = data
   // 填充表单数据
   Object.assign(menuForm, data)
@@ -393,7 +407,7 @@ const handleNodeContextMenu = (event, data) => {
 }
 
 // 处理右键菜单命令
-const handleContextMenuCommand = (command) => {
+const handleContextMenuCommand = command => {
   const data = contextMenuData.value
   switch (command) {
     case 'add':
@@ -455,16 +469,16 @@ const resetForm = () => {
 // 处理提交
 const handleSubmit = async () => {
   if (!menuFormRef.value) return
-  
+
   try {
     await menuFormRef.value.validate()
     submitting.value = true
-    
+
     // 实际项目中这里会调用API保存菜单
-    // const response = menuForm.id 
+    // const response = menuForm.id
     //   ? await request.put('/menu/update', menuForm)
     //   : await request.post('/menu/add', menuForm)
-    
+
     // 模拟保存成功
     setTimeout(() => {
       loadMenuTree()
@@ -489,9 +503,9 @@ const handleDeleteMenu = async (id: string | MouseEvent = currentMenu.value.id) 
   if (id instanceof MouseEvent) {
     id = currentMenu.value.id
   }
-  
+
   if (!id) return
-  
+
   try {
     await ElMessageBox.confirm('确定要删除该菜单吗？删除后不可恢复', '删除确认', {
       confirmButtonText: '确定',
@@ -512,7 +526,7 @@ const handleDeleteMenu = async (id: string | MouseEvent = currentMenu.value.id) 
 }
 
 // 处理复制菜单
-const handleCopyMenu = (data) => {
+const handleCopyMenu = data => {
   resetForm()
   Object.assign(menuForm, {
     id: '',
@@ -550,7 +564,7 @@ const handleExportMenu = async () => {
     link.download = `菜单数据_${new Date().toISOString().split('T')[0]}.json`
     link.click()
     URL.revokeObjectURL(url)
-    
+
     ElMessage.success('菜单数据导出成功')
   } catch (_error) {
     ElMessage.error('导出菜单失败')

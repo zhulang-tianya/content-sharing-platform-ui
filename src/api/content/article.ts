@@ -23,40 +23,42 @@ export interface Article {
 }
 
 export const articleApi = {
-  getList: (params: PaginationParams & { title?: string; categoryId?: string; status?: number }) => {
-    return get<ApiResponse<PaginationResponse<Article>>>('/article/list', params)
+  getList: (
+    params: PaginationParams & { title?: string; categoryId?: string; status?: number }
+  ) => {
+    return get<any, ApiResponse<PaginationResponse<Article>>>('/article/list', params)
   },
 
   getById: (id: string) => {
-    return get<ApiResponse<Article>>(`/article/${id}`)
+    return get<any, ApiResponse<Article>>(`/article/${id}`)
   },
 
   create: (data: Partial<Article>) => {
-    return post<ApiResponse<Article>>('/article', data)
+    return post<any, ApiResponse<Article>>('/article', data)
   },
 
   update: (id: string, data: Partial<Article>) => {
-    return put<ApiResponse<Article>>(`/article/${id}`, data)
+    return put<any, ApiResponse<Article>>(`/article/${id}`, data)
   },
 
   delete: (id: string) => {
-    return del<ApiResponse<void>>(`/article/${id}`)
+    return del<any, ApiResponse<void>>(`/article/${id}`)
   },
 
   batchDelete: (ids: string[]) => {
-    return post<ApiResponse<void>>('/article/batch-delete', { ids })
+    return post<any, ApiResponse<void>>('/article/batch-delete', { ids })
   },
 
   updateStatus: (id: string, status: number) => {
-    return put<ApiResponse<void>>(`/article/${id}/status`, { status })
+    return put<any, ApiResponse<void>>(`/article/${id}/status`, { status })
   },
 
   publish: (id: string) => {
-    return put<ApiResponse<void>>(`/article/${id}/publish`)
+    return put<any, ApiResponse<void>>(`/article/${id}/publish`)
   },
 
   unpublish: (id: string) => {
-    return put<ApiResponse<void>>(`/article/${id}/unpublish`)
+    return put<any, ApiResponse<void>>(`/article/${id}/unpublish`)
   }
 }
 

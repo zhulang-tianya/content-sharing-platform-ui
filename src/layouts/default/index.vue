@@ -1,9 +1,6 @@
 <template>
   <div class="app-layout" :class="{ 'sidebar-collapsed': menuCollapsed }">
-    <Sidebar
-      :collapsed="menuCollapsed"
-      :menus="menus"
-    />
+    <Sidebar :collapsed="menuCollapsed" :menus="menus" />
 
     <div class="layout-main">
       <Header
@@ -69,9 +66,19 @@ const menus = computed(() => [
     meta: { title: '系统管理' },
     children: [
       { path: '/admin/system/user', name: '用户管理', icon: 'User', meta: { title: '用户管理' } },
-      { path: '/admin/system/role', name: '角色管理', icon: 'UserFilled', meta: { title: '角色管理' } },
+      {
+        path: '/admin/system/role',
+        name: '角色管理',
+        icon: 'UserFilled',
+        meta: { title: '角色管理' }
+      },
       { path: '/admin/system/menu', name: '菜单管理', icon: 'Menu', meta: { title: '菜单管理' } },
-      { path: '/admin/system/dict', name: '字典管理', icon: 'Collection', meta: { title: '字典管理' } },
+      {
+        path: '/admin/system/dict',
+        name: '字典管理',
+        icon: 'Collection',
+        meta: { title: '字典管理' }
+      },
       { path: '/admin/system/log', name: '操作日志', icon: 'Document', meta: { title: '操作日志' } }
     ]
   },
@@ -82,7 +89,12 @@ const menus = computed(() => [
     meta: { title: '内容管理' },
     children: [
       { path: '/admin/content/list', name: '内容列表', icon: 'List', meta: { title: '内容列表' } },
-      { path: '/admin/content/category', name: '分类管理', icon: 'Folder', meta: { title: '分类管理' } }
+      {
+        path: '/admin/content/category',
+        name: '分类管理',
+        icon: 'Folder',
+        meta: { title: '分类管理' }
+      }
     ]
   },
   {
@@ -101,7 +113,7 @@ function toggleCollapsed() {
 
 watch(
   () => route.name,
-  (name) => {
+  name => {
     if (name && route.meta?.keepAlive && !cachedViews.value.includes(name as string)) {
       cachedViews.value.push(name as string)
     }
@@ -133,8 +145,6 @@ watch(
   margin-left: 80px;
 }
 
-
-
 .layout-content {
   flex: 1;
   padding: 24px;
@@ -163,7 +173,7 @@ watch(
   .layout-main {
     margin-left: 80px;
   }
-  
+
   .sidebar-collapsed .layout-main {
     margin-left: 0;
   }
@@ -173,11 +183,11 @@ watch(
   .layout-main {
     margin-left: 80px;
   }
-  
+
   .sidebar-collapsed .layout-main {
     margin-left: 0;
   }
-  
+
   .layout-content {
     padding: 16px;
   }

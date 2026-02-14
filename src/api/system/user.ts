@@ -1,49 +1,60 @@
 import { get, post, put, del } from '../core'
-import type { ApiResponse, LoginParams, LoginResponse, UserInfo, PaginationParams, PaginationResponse } from '@/types/api'
+import type {
+  ApiResponse,
+  LoginParams,
+  LoginResponse,
+  UserInfo,
+  PaginationParams,
+  PaginationResponse
+} from '@/types/api'
 
 export const userApi = {
   login: (params: LoginParams) => {
-    return post<ApiResponse<LoginResponse>>('/auth/login', params)
+    return post<any, ApiResponse<LoginResponse>>('/auth/login', params)
   },
 
-  logout: () => {
-    return post<ApiResponse<void>>('/auth/logout')
+  register: (params: any) => {
+    return post<any, ApiResponse<void>>('/auth/register', params)
+  },
+
+  logout: (params?: any) => {
+    return post<any, ApiResponse<void>>('/auth/logout', params)
   },
 
   getUserInfo: () => {
-    return get<ApiResponse<UserInfo>>('/user/info')
+    return get<any, ApiResponse<UserInfo>>('/auth/profile')
+  },
+
+  refreshToken: (params: { refreshToken: string }) => {
+    return post<any, ApiResponse<LoginResponse>>('/auth/refresh', params)
+  },
+
+  changePassword: (params: { oldPassword: string; newPassword: string }) => {
+    return post<any, ApiResponse<void>>('/user/change-password', params)
   },
 
   getList: (params: PaginationParams & { username?: string; status?: number }) => {
-    return get<ApiResponse<PaginationResponse<UserInfo>>>('/user/list', params)
+    return get<any, ApiResponse<PaginationResponse<UserInfo>>>('/user/page', params)
   },
 
   getById: (id: string) => {
-    return get<ApiResponse<UserInfo>>(`/user/${id}`)
+    return get<any, ApiResponse<UserInfo>>(`/user/${id}`)
+  },
+
+  getByUsername: (username: string) => {
+    return get<any, ApiResponse<UserInfo>>(`/user/username/${username}`)
   },
 
   create: (data: Partial<UserInfo>) => {
-    return post<ApiResponse<UserInfo>>('/user', data)
+    return post<any, ApiResponse<UserInfo>>('/user', data)
   },
 
   update: (id: string, data: Partial<UserInfo>) => {
-    return put<ApiResponse<UserInfo>>(`/user/${id}`, data)
+    return put<any, ApiResponse<UserInfo>>(`/user/${id}`, data)
   },
 
   delete: (id: string) => {
-    return del<ApiResponse<void>>(`/user/${id}`)
-  },
-
-  batchDelete: (ids: string[]) => {
-    return post<ApiResponse<void>>('/user/batch-delete', { ids })
-  },
-
-  updateStatus: (id: string, status: number) => {
-    return put<ApiResponse<void>>(`/user/${id}/status`, { status })
-  },
-
-  resetPassword: (id: string) => {
-    return put<ApiResponse<void>>(`/user/${id}/reset-password`)
+    return del<any, ApiResponse<void>>(`/user/${id}`)
   }
 }
 

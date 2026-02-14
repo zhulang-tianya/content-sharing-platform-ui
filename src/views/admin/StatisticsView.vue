@@ -4,10 +4,12 @@
       <h2 class="page-title">统计分析</h2>
       <div class="page-actions">
         <el-button type="primary" @click="handleExportReport">
-          <el-icon><Download /></el-icon> 导出报告
+          <el-icon><Download /></el-icon>
+          导出报告
         </el-button>
         <el-button @click="handleRefreshData">
-          <el-icon><Refresh /></el-icon> 刷新数据
+          <el-icon><Refresh /></el-icon>
+          刷新数据
         </el-button>
       </div>
     </div>
@@ -105,10 +107,11 @@
           <span>访问趋势</span>
         </template>
         <ChartComponent
-type="line"
-:x-axis="visitTrendData.xAxis"
-:series="visitTrendData.series"
-:height="300" />
+          type="line"
+          :x-axis="visitTrendData.xAxis"
+          :series="visitTrendData.series"
+          :height="300"
+        />
       </el-card>
 
       <el-card class="chart-card" shadow="hover">
@@ -136,10 +139,11 @@ type="line"
           <span>用户活跃度</span>
         </template>
         <ChartComponent
-type="bar"
-:x-axis="userActivityData.xAxis"
-:series="userActivityData.series"
-:height="300" />
+          type="bar"
+          :x-axis="userActivityData.xAxis"
+          :series="userActivityData.series"
+          :height="300"
+        />
       </el-card>
     </div>
   </div>
@@ -166,7 +170,9 @@ const totalUsers = ref(1234)
 const totalContents = ref(567)
 
 const visitTrendData = ref<{ xAxis: string[]; series: number[] }>({ xAxis: [], series: [] })
-const categoryDistributionData = ref<{ series: Array<{ value: number; name: string }> }>({ series: [] })
+const categoryDistributionData = ref<{ series: Array<{ value: number; name: string }> }>({
+  series: []
+})
 const userActivityData = ref<{ xAxis: string[]; series: number[] }>({ xAxis: [], series: [] })
 const hotContentList = ref<HotContentItem[]>([])
 
@@ -209,7 +215,10 @@ const generateHotContentData = () => {
     category: categories[Math.floor(Math.random() * categories.length)],
     views: Math.floor(Math.random() * 10000) + 1000,
     comments: Math.floor(Math.random() * 100) + 10,
-    publishTime: new Date(Date.now() - Math.random() * 30 * 24 * 60 * 60 * 1000).toISOString().slice(0, 19).replace('T', ' ')
+    publishTime: new Date(Date.now() - Math.random() * 30 * 24 * 60 * 60 * 1000)
+      .toISOString()
+      .slice(0, 19)
+      .replace('T', ' ')
   }))
 }
 
@@ -304,18 +313,35 @@ onMounted(() => {
         align-items: center;
         justify-content: center;
 
-        &.view-icon { background: rgba(64, 158, 255, 0.1); color: #409EFF; }
-        &.comment-icon { background: rgba(230, 162, 60, 0.1); color: #E6A23C; }
-        &.user-icon { background: rgba(103, 194, 58, 0.1); color: #67C23A; }
-        &.content-icon { background: rgba(144, 147, 153, 0.1); color: #909399; }
+        &.view-icon {
+          background: rgba(64, 158, 255, 0.1);
+          color: #409eff;
+        }
+        &.comment-icon {
+          background: rgba(230, 162, 60, 0.1);
+          color: #e6a23c;
+        }
+        &.user-icon {
+          background: rgba(103, 194, 58, 0.1);
+          color: #67c23a;
+        }
+        &.content-icon {
+          background: rgba(144, 147, 153, 0.1);
+          color: #909399;
+        }
       }
 
       .stat-footer {
         margin-top: 12px;
         font-size: 12px;
 
-        .stat-change.positive { color: #67C23A; }
-        .stat-time { color: $text-color-secondary; margin-left: 8px; }
+        .stat-change.positive {
+          color: #67c23a;
+        }
+        .stat-time {
+          color: $text-color-secondary;
+          margin-left: 8px;
+        }
       }
     }
   }
@@ -333,8 +359,12 @@ onMounted(() => {
 
 @media (max-width: 1200px) {
   .statistics-view {
-    .stats-cards { grid-template-columns: repeat(2, 1fr); }
-    .charts-section { grid-template-columns: 1fr; }
+    .stats-cards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .charts-section {
+      grid-template-columns: 1fr;
+    }
   }
 }
 </style>

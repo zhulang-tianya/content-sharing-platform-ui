@@ -27,22 +27,29 @@ export interface LoginParams {
 
 export interface LoginResponse {
   token: string
-  expiresIn: number
+  refreshToken: string
 }
 
 export interface UserInfo {
-  id: number
+  userId: number
   username: string
-  name: string
-  avatar: string
+  nickname: string
   email: string
   phone: string
-  role: string
-  status: string
+  avatar: string
+  roles: string[]
+  permissions: string[]
   createTime: string
   lastLoginTime: string
-  roles?: string[]
-  permissions?: string[]
+  status?: number
+}
+
+export interface RegisterParams {
+  username: string
+  password: string
+  nickname?: string
+  email?: string
+  phone?: string
 }
 
 export interface MenuItem {

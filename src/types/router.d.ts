@@ -65,11 +65,7 @@ export interface NavigationGuard {
   ): NavigationGuardResult | Promise<NavigationGuardResult>
 }
 
-export type NavigationGuardResult =
-  | void
-  | boolean
-  | RouteLocationRaw
-  | NavigationGuardNextCallback
+export type NavigationGuardResult = void | boolean | RouteLocationRaw | NavigationGuardNextCallback
 
 export type NavigationGuardNextCallback = (vm: any) => any
 

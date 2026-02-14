@@ -5,16 +5,20 @@
       <h2 class="page-title">分类管理</h2>
       <div class="page-actions">
         <el-button type="primary" @click="handleAddCategory">
-          <el-icon><Plus /></el-icon> 添加分类
+          <el-icon><Plus /></el-icon>
+          添加分类
         </el-button>
         <el-button type="success" @click="handleBatchEnable">
-          <el-icon><Check /></el-icon> 批量启用
+          <el-icon><Check /></el-icon>
+          批量启用
         </el-button>
         <el-button type="warning" @click="handleBatchDisable">
-          <el-icon><Close /></el-icon> 批量禁用
+          <el-icon><Close /></el-icon>
+          批量禁用
         </el-button>
         <el-button type="danger" @click="handleBatchDelete">
-          <el-icon><Delete /></el-icon> 批量删除
+          <el-icon><Delete /></el-icon>
+          批量删除
         </el-button>
       </div>
     </div>
@@ -26,17 +30,24 @@
           <el-input v-model="searchForm.name" placeholder="请输入分类名称" clearable />
         </el-form-item>
         <el-form-item label="状态">
-          <el-select v-model="searchForm.status" placeholder="请选择状态" clearable popper-append-to-body>
+          <el-select
+            v-model="searchForm.status"
+            placeholder="请选择状态"
+            clearable
+            popper-append-to-body
+          >
             <el-option label="启用" value="1" />
             <el-option label="禁用" value="0" />
           </el-select>
         </el-form-item>
         <el-form-item>
           <el-button type="primary" @click="handleSearch">
-            <el-icon><Search /></el-icon> 搜索
+            <el-icon><Search /></el-icon>
+            搜索
           </el-button>
           <el-button @click="resetForm">
-            <el-icon><RefreshRight /></el-icon> 重置
+            <el-icon><RefreshRight /></el-icon>
+            重置
           </el-button>
         </el-form-item>
       </el-form>
@@ -68,7 +79,11 @@
         </el-table-column>
         <el-table-column prop="status" label="状态" width="100">
           <template #default="scope">
-            <el-tag :type="scope.row.status === 1 ? 'success' : 'warning'" size="small" class="category-status">
+            <el-tag
+              :type="scope.row.status === 1 ? 'success' : 'warning'"
+              size="small"
+              class="category-status"
+            >
               {{ scope.row.status === 1 ? '启用' : '禁用' }}
             </el-tag>
           </template>
@@ -82,31 +97,39 @@
                 type="primary"
                 size="small"
                 class="action-btn"
-                @click="handleEdit(scope.row)">
-                <el-icon><Edit /></el-icon> 编辑
+                @click="handleEdit(scope.row)"
+              >
+                <el-icon><Edit /></el-icon>
+                编辑
               </el-button>
               <el-button
                 v-if="scope.row.status === 0"
                 type="success"
                 size="small"
                 class="action-btn"
-                @click="handleEnable(scope.row)">
-                <el-icon><Check /></el-icon> 启用
+                @click="handleEnable(scope.row)"
+              >
+                <el-icon><Check /></el-icon>
+                启用
               </el-button>
               <el-button
                 v-else
                 type="warning"
                 size="small"
                 class="action-btn"
-                @click="handleDisable(scope.row)">
-                <el-icon><Close /></el-icon> 禁用
+                @click="handleDisable(scope.row)"
+              >
+                <el-icon><Close /></el-icon>
+                禁用
               </el-button>
               <el-button
                 type="danger"
                 size="small"
                 class="action-btn"
-                @click="handleDelete(scope.row)">
-                <el-icon><Delete /></el-icon> 删除
+                @click="handleDelete(scope.row)"
+              >
+                <el-icon><Delete /></el-icon>
+                删除
               </el-button>
             </div>
           </template>
@@ -128,11 +151,7 @@
     </el-card>
 
     <!-- 添加/编辑分类对话框 -->
-    <el-dialog
-v-model="dialogVisible"
-:title="dialogTitle"
-width="500px"
-class="category-dialog">
+    <el-dialog v-model="dialogVisible" :title="dialogTitle" width="500px" class="category-dialog">
       <el-form
         ref="categoryFormRef"
         :model="categoryForm"
@@ -143,7 +162,11 @@ class="category-dialog">
           <el-input v-model="categoryForm.name" placeholder="请输入分类名称" />
         </el-form-item>
         <el-form-item label="父分类" prop="parentId">
-          <el-select v-model="categoryForm.parentId" placeholder="请选择父分类" popper-append-to-body>
+          <el-select
+            v-model="categoryForm.parentId"
+            placeholder="请选择父分类"
+            popper-append-to-body
+          >
             <el-option label="无" value="0" />
             <el-option
               v-for="category in parentCategories"
@@ -215,12 +238,8 @@ const categoryRules = {
     { required: true, message: '请输入分类名称', trigger: 'blur' },
     { min: 1, max: 50, message: '分类名称长度应在1-50个字符之间', trigger: 'blur' }
   ],
-  sort: [
-    { required: true, message: '请输入排序值', trigger: 'blur' }
-  ],
-  status: [
-    { required: true, message: '请选择状态', trigger: 'change' }
-  ]
+  sort: [{ required: true, message: '请输入排序值', trigger: 'blur' }],
+  status: [{ required: true, message: '请选择状态', trigger: 'change' }]
 }
 
 // 分页
@@ -249,16 +268,25 @@ const generateMockData = () => {
     { id: 9, name: 'React', parentId: 5, sort: 2, status: 1, contentCount: 25 },
     { id: 10, name: 'Java', parentId: 6, sort: 1, status: 1, contentCount: 20 }
   ]
-  
+
   categories.forEach(category => {
     data.push({
       ...category,
-      parentName: category.parentId === 0 ? '无' : categories.find(c => c.id === category.parentId)?.name || '无',
-      createTime: new Date(Date.now() - Math.random() * 30 * 24 * 60 * 60 * 1000).toISOString().slice(0, 19).replace('T', ' '),
-      updateTime: new Date(Date.now() - Math.random() * 15 * 24 * 60 * 60 * 1000).toISOString().slice(0, 19).replace('T', ' ')
+      parentName:
+        category.parentId === 0
+          ? '无'
+          : categories.find(c => c.id === category.parentId)?.name || '无',
+      createTime: new Date(Date.now() - Math.random() * 30 * 24 * 60 * 60 * 1000)
+        .toISOString()
+        .slice(0, 19)
+        .replace('T', ' '),
+      updateTime: new Date(Date.now() - Math.random() * 15 * 24 * 60 * 60 * 1000)
+        .toISOString()
+        .slice(0, 19)
+        .replace('T', ' ')
     })
   })
-  
+
   return data
 }
 
@@ -268,14 +296,14 @@ const loadCategoryList = async () => {
   try {
     // 模拟API请求
     await new Promise(resolve => setTimeout(resolve, 500))
-    
+
     const data = generateMockData()
     categoryList.value = data.slice(
       (pagination.currentPage - 1) * pagination.pageSize,
       pagination.currentPage * pagination.pageSize
     )
     pagination.total = data.length
-    
+
     // 生成父分类列表（只包含一级分类）
     parentCategories.value = data.filter(category => category.parentId === 0)
   } catch (_error) {
@@ -301,7 +329,7 @@ const resetForm = () => {
 }
 
 // 处理选择变化
-const handleSelectionChange = (val) => {
+const handleSelectionChange = val => {
   selectedRows.value = val
 }
 
@@ -320,7 +348,7 @@ const handleAddCategory = () => {
 }
 
 // 处理编辑分类
-const handleEdit = (row) => {
+const handleEdit = row => {
   dialogTitle.value = '编辑分类'
   Object.assign(categoryForm, row)
   dialogVisible.value = true
@@ -329,7 +357,7 @@ const handleEdit = (row) => {
 // 处理对话框提交
 const handleDialogSubmit = async () => {
   if (!categoryFormRef.value) return
-  
+
   try {
     await categoryFormRef.value.validate()
     console.log('提交表单:', categoryForm)
@@ -343,21 +371,21 @@ const handleDialogSubmit = async () => {
 }
 
 // 处理启用
-const handleEnable = (row) => {
+const handleEnable = row => {
   console.log('启用分类:', row)
   // 这里应该调用API启用分类
   row.status = 1
 }
 
 // 处理禁用
-const handleDisable = (row) => {
+const handleDisable = row => {
   console.log('禁用分类:', row)
   // 这里应该调用API禁用分类
   row.status = 0
 }
 
 // 处理删除
-const handleDelete = (row) => {
+const handleDelete = row => {
   console.log('删除分类:', row)
   // 这里应该调用API删除分类
   const index = categoryList.value.findIndex(item => item.id === row.id)
@@ -410,13 +438,13 @@ const handleBatchDelete = () => {
 }
 
 // 处理分页大小变化
-const handleSizeChange = (size) => {
+const handleSizeChange = size => {
   pagination.pageSize = size
   loadCategoryList()
 }
 
 // 处理分页当前页变化
-const handleCurrentChange = (current) => {
+const handleCurrentChange = current => {
   pagination.currentPage = current
   loadCategoryList()
 }

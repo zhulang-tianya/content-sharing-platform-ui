@@ -4,7 +4,8 @@
     <div class="page-header">
       <h2 class="page-title">通知中心</h2>
       <el-button type="primary" @click="handleMarkAllAsRead">
-        <el-icon><Check /></el-icon> 全部标为已读
+        <el-icon><Check /></el-icon>
+        全部标为已读
       </el-button>
     </div>
 
@@ -12,24 +13,36 @@
     <el-card class="filter-card" shadow="hover">
       <el-form :inline="true" :model="filterForm" class="filter-form">
         <el-form-item label="通知类型">
-          <el-select v-model="filterForm.type" placeholder="请选择通知类型" clearable popper-append-to-body>
+          <el-select
+            v-model="filterForm.type"
+            placeholder="请选择通知类型"
+            clearable
+            popper-append-to-body
+          >
             <el-option label="系统通知" value="system" />
             <el-option label="业务通知" value="business" />
             <el-option label="提醒通知" value="reminder" />
           </el-select>
         </el-form-item>
         <el-form-item label="通知状态">
-          <el-select v-model="filterForm.status" placeholder="请选择通知状态" clearable popper-append-to-body>
+          <el-select
+            v-model="filterForm.status"
+            placeholder="请选择通知状态"
+            clearable
+            popper-append-to-body
+          >
             <el-option label="未读" value="unread" />
             <el-option label="已读" value="read" />
           </el-select>
         </el-form-item>
         <el-form-item>
           <el-button type="primary" @click="handleSearch">
-            <el-icon><Search /></el-icon> 搜索
+            <el-icon><Search /></el-icon>
+            搜索
           </el-button>
           <el-button @click="handleReset">
-            <el-icon><RefreshRight /></el-icon> 重置
+            <el-icon><RefreshRight /></el-icon>
+            重置
           </el-button>
         </el-form-item>
       </el-form>
@@ -37,11 +50,7 @@
 
     <!-- 通知列表 -->
     <el-card class="notification-card" shadow="hover">
-      <el-table 
-        :data="notificationList" 
-        style="width: 100%"
-        :row-class-name="tableRowClassName"
-      >
+      <el-table :data="notificationList" style="width: 100%" :row-class-name="tableRowClassName">
         <el-table-column type="selection" width="55" />
         <el-table-column label="通知类型" width="120">
           <template #default="scope">
@@ -73,22 +82,24 @@
         <el-table-column label="操作" width="240" fixed="right">
           <template #default="scope">
             <div class="action-buttons">
-              <el-button 
-                type="primary" 
-                size="small" 
+              <el-button
+                type="primary"
+                size="small"
                 :disabled="scope.row.status === 'read'"
                 class="action-btn"
                 @click="handleMarkAsRead(scope.row)"
               >
-                <el-icon><Check /></el-icon> 标记已读
+                <el-icon><Check /></el-icon>
+                标记已读
               </el-button>
-              <el-button 
-                type="danger" 
-                size="small" 
+              <el-button
+                type="danger"
+                size="small"
                 class="action-btn"
                 @click="handleDeleteNotification(scope.row.id)"
               >
-                <el-icon><Delete /></el-icon> 删除
+                <el-icon><Delete /></el-icon>
+                删除
               </el-button>
             </div>
           </template>
@@ -172,7 +183,7 @@ const loadNotificationList = async () => {
     // })
     // notificationList.value = response.data.list
     // pagination.total = response.data.total
-    
+
     // 模拟数据
     notificationList.value = [
       {
@@ -236,23 +247,23 @@ const handleReset = () => {
 }
 
 // 分页大小变化
-const handleSizeChange = (size) => {
+const handleSizeChange = size => {
   pagination.pageSize = size
   handleSearch()
 }
 
 // 当前页变化
-const handleCurrentChange = (current) => {
+const handleCurrentChange = current => {
   pagination.currentPage = current
   loadNotificationList()
 }
 
 // 标记为已读
-const handleMarkAsRead = async (notification) => {
+const handleMarkAsRead = async notification => {
   try {
     // 实际项目中这里会调用API更新通知状态
     // await notificationApi.markAsRead(notification.id)
-    
+
     // 模拟更新成功
     notification.status = 'read'
     ElMessage.success('通知已标记为已读')
@@ -266,7 +277,7 @@ const handleMarkAllAsRead = async () => {
   try {
     // 实际项目中这里会调用API更新所有通知状态
     // await notificationApi.markAllAsRead()
-    
+
     // 模拟更新成功
     notificationList.value.forEach(notification => {
       notification.status = 'read'
@@ -278,17 +289,17 @@ const handleMarkAllAsRead = async () => {
 }
 
 // 删除通知
-const handleDeleteNotification = async (id) => {
+const handleDeleteNotification = async id => {
   try {
     await ElMessageBox.confirm('确定要删除该通知吗？删除后不可恢复', '删除确认', {
       confirmButtonText: '确定',
       cancelButtonText: '取消',
       type: 'warning'
     })
-    
+
     // 实际项目中这里会调用API删除通知
     // await notificationApi.delete(id)
-    
+
     // 模拟删除成功
     notificationList.value = notificationList.value.filter(item => item.id !== id)
     ElMessage.success('通知已删除')
@@ -300,10 +311,10 @@ const handleDeleteNotification = async (id) => {
 }
 
 // 查看通知详情
-const handleViewDetail = (notification) => {
+const handleViewDetail = notification => {
   currentNotification.value = notification
   detailDialogVisible.value = true
-  
+
   // 如果是未读通知，自动标记为已读
   if (notification.status === 'unread') {
     handleMarkAsRead(notification)
@@ -316,7 +327,7 @@ const tableRowClassName = ({ row }) => {
 }
 
 // 获取通知类型标签
-const getNotificationTypeTag = (type) => {
+const getNotificationTypeTag = type => {
   const tagMap = {
     system: 'info',
     business: 'success',
@@ -326,7 +337,7 @@ const getNotificationTypeTag = (type) => {
 }
 
 // 获取通知类型名称
-const getNotificationTypeName = (type) => {
+const getNotificationTypeName = type => {
   const nameMap = {
     system: '系统通知',
     business: '业务通知',
@@ -336,7 +347,7 @@ const getNotificationTypeName = (type) => {
 }
 
 // 格式化时间
-const formatTime = (time) => {
+const formatTime = time => {
   if (!time) return ''
   return new Date(time).toLocaleString('zh-CN')
 }

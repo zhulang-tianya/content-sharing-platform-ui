@@ -172,7 +172,19 @@
 import { ref } from 'vue'
 import type { FormInstance, FormRules } from 'element-plus'
 
-type DatePickerType = 'year' | 'years' | 'month' | 'months' | 'date' | 'dates' | 'week' | 'datetime' | 'datetimerange' | 'daterange' | 'monthrange' | 'yearrange'
+type DatePickerType =
+  | 'year'
+  | 'years'
+  | 'month'
+  | 'months'
+  | 'date'
+  | 'dates'
+  | 'week'
+  | 'datetime'
+  | 'datetimerange'
+  | 'daterange'
+  | 'monthrange'
+  | 'yearrange'
 
 export interface FormOption {
   label: string
@@ -183,7 +195,16 @@ export interface FormOption {
 export interface FormSchema {
   field: string
   label: string
-  component?: 'input' | 'select' | 'date' | 'time' | 'radio' | 'checkbox' | 'switch' | 'number' | 'textarea'
+  component?:
+    | 'input'
+    | 'select'
+    | 'date'
+    | 'time'
+    | 'radio'
+    | 'checkbox'
+    | 'switch'
+    | 'number'
+    | 'textarea'
   span?: number
   required?: boolean
   rules?: FormRules
@@ -241,9 +262,9 @@ const props = withDefaults(defineProps<FormProps>(), {
 
 const emit = defineEmits<{
   'update:modelValue': [value: Record<string, any>]
-  'submit': [value: Record<string, any>]
-  'reset': []
-  'change': [field: string, value: any]
+  submit: [value: Record<string, any>]
+  reset: []
+  change: [field: string, value: any]
 }>()
 
 const formRef = ref<FormInstance>()

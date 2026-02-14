@@ -8,11 +8,7 @@
     <div class="profile-content">
       <!-- 侧边导航 -->
       <div class="profile-sidebar">
-        <el-menu
-          :default-active="activeTab"
-          class="profile-menu"
-          @select="handleMenuSelect"
-        >
+        <el-menu :default-active="activeTab" class="profile-menu" @select="handleMenuSelect">
           <el-menu-item index="info">
             <el-icon><User /></el-icon>
             <span>基本信息</span>
@@ -44,16 +40,16 @@
             <h2>基本信息</h2>
             <p>查看和编辑您的个人资料</p>
           </div>
-          
+
           <div class="info-content">
             <div class="info-avatar">
               <el-avatar :size="120" class="avatar-large" :src="avatarUrl">
                 <el-icon><User /></el-icon>
               </el-avatar>
-              <el-button 
-                type="primary" 
-                plain 
-                size="small" 
+              <el-button
+                type="primary"
+                plain
+                size="small"
                 class="avatar-upload-btn"
                 :loading="loading.uploadAvatar"
                 @click="triggerAvatarUpload"
@@ -61,50 +57,55 @@
                 <el-icon><Upload /></el-icon>
                 更换头像
               </el-button>
-              <input 
+              <input
                 ref="avatarInputRef"
-                type="file" 
-                accept="image/*" 
+                type="file"
+                accept="image/*"
                 class="avatar-input"
                 @change="handleAvatarChange"
               />
             </div>
-            
+
             <el-form
-ref="userInfoFormRef"
-:model="userInfo"
-:rules="userInfoRules"
-class="info-form"
-label-width="120px">
+              ref="userInfoFormRef"
+              :model="userInfo"
+              :rules="userInfoRules"
+              class="info-form"
+              label-width="120px"
+            >
               <el-form-item label="用户名" prop="username">
-                <el-input v-model="userInfo.username" placeholder="请输入用户名" />
+                <el-input v-model="userInfo.username" placeholder="请输入用户名" disabled />
               </el-form-item>
-              
-              <el-form-item label="姓名" prop="name">
-                <el-input v-model="userInfo.name" placeholder="请输入姓名" />
+
+              <el-form-item label="昵称" prop="nickname">
+                <el-input v-model="userInfo.nickname" placeholder="请输入昵称" />
               </el-form-item>
-              
+
               <el-form-item label="邮箱" prop="email">
                 <el-input v-model="userInfo.email" placeholder="请输入邮箱" type="email" />
               </el-form-item>
-              
+
               <el-form-item label="手机号" prop="phone">
                 <el-input v-model="userInfo.phone" placeholder="请输入手机号" />
               </el-form-item>
-              
+
               <el-form-item label="部门" prop="department">
-                <el-select v-model="userInfo.department" placeholder="请选择部门" popper-append-to-body>
+                <el-select
+                  v-model="userInfo.department"
+                  placeholder="请选择部门"
+                  popper-append-to-body
+                >
                   <el-option label="技术部" value="tech" />
                   <el-option label="产品部" value="product" />
                   <el-option label="设计部" value="design" />
                   <el-option label="运营部" value="operation" />
                 </el-select>
               </el-form-item>
-              
+
               <el-form-item label="职位" prop="position">
                 <el-input v-model="userInfo.position" placeholder="请输入职位" />
               </el-form-item>
-              
+
               <el-form-item label="个人简介" prop="bio">
                 <el-input
                   v-model="userInfo.bio"
@@ -113,9 +114,11 @@ label-width="120px">
                   :rows="3"
                 />
               </el-form-item>
-              
+
               <el-form-item>
-                <el-button type="primary" :loading="loading.saveUserInfo" @click="saveUserInfo">保存修改</el-button>
+                <el-button type="primary" :loading="loading.saveUserInfo" @click="saveUserInfo">
+                  保存修改
+                </el-button>
                 <el-button @click="resetUserInfo">重置</el-button>
               </el-form-item>
             </el-form>
@@ -128,7 +131,7 @@ label-width="120px">
             <h2>账户设置</h2>
             <p>管理您的账户相关设置</p>
           </div>
-          
+
           <div class="account-content">
             <el-card class="account-card">
               <template #header>
@@ -136,57 +139,75 @@ label-width="120px">
                   <span>修改密码</span>
                 </div>
               </template>
-              
+
               <el-form
-ref="passwordFormRef"
-:model="passwordForm"
-:rules="passwordFormRules"
-class="password-form"
-label-width="120px">
+                ref="passwordFormRef"
+                :model="passwordForm"
+                :rules="passwordFormRules"
+                class="password-form"
+                label-width="120px"
+              >
                 <el-form-item label="当前密码" prop="currentPassword">
-                  <el-input v-model="passwordForm.currentPassword" type="password" placeholder="请输入当前密码" />
+                  <el-input
+                    v-model="passwordForm.currentPassword"
+                    type="password"
+                    placeholder="请输入当前密码"
+                  />
                 </el-form-item>
-                
+
                 <el-form-item label="新密码" prop="newPassword">
-                  <el-input v-model="passwordForm.newPassword" type="password" placeholder="请输入新密码" />
+                  <el-input
+                    v-model="passwordForm.newPassword"
+                    type="password"
+                    placeholder="请输入新密码"
+                  />
                 </el-form-item>
-                
+
                 <el-form-item label="确认新密码" prop="confirmPassword">
-                  <el-input v-model="passwordForm.confirmPassword" type="password" placeholder="请确认新密码" />
+                  <el-input
+                    v-model="passwordForm.confirmPassword"
+                    type="password"
+                    placeholder="请确认新密码"
+                  />
                 </el-form-item>
-                
+
                 <el-form-item>
-                  <el-button type="primary" :loading="loading.changePassword" @click="changePassword">修改密码</el-button>
+                  <el-button
+                    type="primary"
+                    :loading="loading.changePassword"
+                    @click="changePassword"
+                  >
+                    修改密码
+                  </el-button>
                 </el-form-item>
               </el-form>
             </el-card>
-            
+
             <el-card class="account-card">
               <template #header>
                 <div class="card-header">
                   <span>登录设置</span>
                 </div>
               </template>
-              
+
               <div class="login-settings">
                 <el-form-item label="登录保护">
-                  <el-switch 
-                    v-model="loginSettings.twoFactorAuth"
-                    @change="toggleTwoFactorAuth"
-                  />
+                  <el-switch v-model="loginSettings.twoFactorAuth" @change="toggleTwoFactorAuth" />
                   <span class="switch-desc">开启两步验证，提高账户安全性</span>
                 </el-form-item>
-                
+
                 <el-form-item label="登录历史">
                   <el-button link @click="viewLoginHistory">查看登录历史</el-button>
                 </el-form-item>
-                
+
                 <el-form-item label="设备管理">
                   <el-button link @click="manageDevices">管理登录设备</el-button>
                 </el-form-item>
-                
+
                 <el-form-item>
-                  <el-button type="primary" :loading="preferenceLoading" @click="saveLoginSettings">保存设置</el-button>
+                  <el-button type="primary" :loading="preferenceLoading" @click="saveLoginSettings">
+                    保存设置
+                  </el-button>
                 </el-form-item>
               </div>
             </el-card>
@@ -199,7 +220,7 @@ label-width="120px">
             <h2>偏好配置</h2>
             <p>自定义您的使用体验</p>
           </div>
-          
+
           <div class="preference-content">
             <el-card class="preference-card">
               <template #header>
@@ -207,63 +228,77 @@ label-width="120px">
                   <span>界面设置</span>
                 </div>
               </template>
-              
+
               <div class="interface-settings">
                 <el-form label-width="120px">
-                <el-form-item label="默认首页">
-                  <el-select v-model="interfaceSettings.defaultHome" placeholder="请选择默认首页" popper-append-to-body>
-                    <el-option label="仪表盘" value="dashboard" />
-                    <el-option label="内容管理" value="content" />
-                    <el-option label="统计分析" value="statistics" />
-                  </el-select>
-                </el-form-item>
-                
-                <el-form-item label="语言设置">
-                  <el-select v-model="interfaceSettings.language" placeholder="请选择语言" popper-append-to-body>
-                    <el-option label="简体中文" value="zh-CN" />
-                    <el-option label="English" value="en-US" />
-                  </el-select>
-                </el-form-item>
-                
-                <el-form-item label="时区设置">
-                  <el-select v-model="interfaceSettings.timezone" placeholder="请选择时区" popper-append-to-body>
-                    <el-option label="UTC+8 (中国标准时间)" value="Asia/Shanghai" />
-                    <el-option label="UTC+0 (格林威治标准时间)" value="UTC" />
-                    <el-option label="UTC-5 (美国东部时间)" value="America/New_York" />
-                  </el-select>
-                </el-form-item>
+                  <el-form-item label="默认首页">
+                    <el-select
+                      v-model="interfaceSettings.defaultHome"
+                      placeholder="请选择默认首页"
+                      popper-append-to-body
+                    >
+                      <el-option label="仪表盘" value="dashboard" />
+                      <el-option label="内容管理" value="content" />
+                      <el-option label="统计分析" value="statistics" />
+                    </el-select>
+                  </el-form-item>
+
+                  <el-form-item label="语言设置">
+                    <el-select
+                      v-model="interfaceSettings.language"
+                      placeholder="请选择语言"
+                      popper-append-to-body
+                    >
+                      <el-option label="简体中文" value="zh-CN" />
+                      <el-option label="English" value="en-US" />
+                    </el-select>
+                  </el-form-item>
+
+                  <el-form-item label="时区设置">
+                    <el-select
+                      v-model="interfaceSettings.timezone"
+                      placeholder="请选择时区"
+                      popper-append-to-body
+                    >
+                      <el-option label="UTC+8 (中国标准时间)" value="Asia/Shanghai" />
+                      <el-option label="UTC+0 (格林威治标准时间)" value="UTC" />
+                      <el-option label="UTC-5 (美国东部时间)" value="America/New_York" />
+                    </el-select>
+                  </el-form-item>
                 </el-form>
               </div>
             </el-card>
-            
+
             <el-card class="preference-card">
               <template #header>
                 <div class="card-header">
                   <span>通知设置</span>
                 </div>
               </template>
-              
+
               <div class="notification-settings">
                 <el-form-item label="系统通知">
                   <el-switch v-model="notificationSettings.systemNotifications" />
                 </el-form-item>
-                
+
                 <el-form-item label="邮件通知">
                   <el-switch v-model="notificationSettings.emailNotifications" />
                 </el-form-item>
-                
+
                 <el-form-item label="站内信通知">
                   <el-switch v-model="notificationSettings.siteNotifications" />
                 </el-form-item>
-                
+
                 <el-form-item label="活动通知">
                   <el-switch v-model="notificationSettings.activityNotifications" />
                 </el-form-item>
               </div>
             </el-card>
-            
+
             <div class="preference-actions">
-              <el-button type="primary" :loading="preferenceLoading" @click="savePreferences">保存偏好设置</el-button>
+              <el-button type="primary" :loading="preferenceLoading" @click="savePreferences">
+                保存偏好设置
+              </el-button>
             </div>
           </div>
         </div>
@@ -274,7 +309,7 @@ label-width="120px">
             <h2>安全设置</h2>
             <p>保护您的账户安全</p>
           </div>
-          
+
           <div class="security-content">
             <el-card class="security-card">
               <template #header>
@@ -282,7 +317,7 @@ label-width="120px">
                   <span>安全等级</span>
                 </div>
               </template>
-              
+
               <div class="security-level">
                 <div class="level-indicator">
                   <el-progress :percentage="securityLevel" :color="getSecurityColor" />
@@ -292,44 +327,52 @@ label-width="120px">
                 </div>
               </div>
             </el-card>
-            
+
             <el-card class="security-card">
               <template #header>
                 <div class="card-header">
                   <span>安全措施</span>
                 </div>
               </template>
-              
+
               <div class="security-measures">
                 <div class="measure-item">
-                  <el-checkbox 
+                  <el-checkbox
                     v-model="securityMeasures.twoFactorAuth"
-                    @change="(val) => handleSecurityMeasureChange('twoFactorAuth', val)"
-                  >两步验证</el-checkbox>
+                    @change="val => handleSecurityMeasureChange('twoFactorAuth', val)"
+                  >
+                    两步验证
+                  </el-checkbox>
                   <span class="measure-desc">开启后登录需要验证码</span>
                 </div>
-                
+
                 <div class="measure-item">
-                  <el-checkbox 
+                  <el-checkbox
                     v-model="securityMeasures.emailVerification"
-                    @change="(val) => handleSecurityMeasureChange('emailVerification', val)"
-                  >邮箱验证</el-checkbox>
+                    @change="val => handleSecurityMeasureChange('emailVerification', val)"
+                  >
+                    邮箱验证
+                  </el-checkbox>
                   <span class="measure-desc">验证邮箱以提高安全性</span>
                 </div>
-                
+
                 <div class="measure-item">
-                  <el-checkbox 
+                  <el-checkbox
                     v-model="securityMeasures.phoneVerification"
-                    @change="(val) => handleSecurityMeasureChange('phoneVerification', val)"
-                  >手机验证</el-checkbox>
+                    @change="val => handleSecurityMeasureChange('phoneVerification', val)"
+                  >
+                    手机验证
+                  </el-checkbox>
                   <span class="measure-desc">验证手机以提高安全性</span>
                 </div>
-                
+
                 <div class="measure-item">
-                  <el-checkbox 
+                  <el-checkbox
                     v-model="securityMeasures.loginAlert"
-                    @change="(val) => handleSecurityMeasureChange('loginAlert', val)"
-                  >登录提醒</el-checkbox>
+                    @change="val => handleSecurityMeasureChange('loginAlert', val)"
+                  >
+                    登录提醒
+                  </el-checkbox>
                   <span class="measure-desc">异常登录时收到提醒</span>
                 </div>
               </div>
@@ -343,7 +386,7 @@ label-width="120px">
             <h2>活动记录</h2>
             <p>查看您的账户活动历史</p>
           </div>
-          
+
           <div class="activity-content">
             <el-card class="activity-card">
               <template #header>
@@ -351,7 +394,7 @@ label-width="120px">
                   <span>最近活动</span>
                 </div>
               </template>
-              
+
               <!-- 筛选条件 -->
               <div class="activity-filters">
                 <el-form :model="activityFilters" inline class="filters-form">
@@ -366,9 +409,14 @@ label-width="120px">
                       popper-append-to-body
                     />
                   </el-form-item>
-                  
+
                   <el-form-item label="活动类型">
-                    <el-select v-model="activityFilters.type" placeholder="请选择类型" size="small" popper-append-to-body>
+                    <el-select
+                      v-model="activityFilters.type"
+                      placeholder="请选择类型"
+                      size="small"
+                      popper-append-to-body
+                    >
                       <el-option
                         v-for="type in activityTypes"
                         :key="type.value"
@@ -377,7 +425,7 @@ label-width="120px">
                       />
                     </el-select>
                   </el-form-item>
-                  
+
                   <el-form-item label="关键词">
                     <el-input
                       v-model="activityFilters.keyword"
@@ -385,22 +433,21 @@ label-width="120px">
                       size="small"
                     />
                   </el-form-item>
-                  
+
                   <el-form-item>
                     <el-button
-type="primary"
-size="small"
-:loading="loading.loadActivities"
-@click="applyActivityFilters">
+                      type="primary"
+                      size="small"
+                      :loading="loading.loadActivities"
+                      @click="applyActivityFilters"
+                    >
                       应用筛选
                     </el-button>
-                    <el-button size="small" @click="resetActivityFilters">
-                      重置
-                    </el-button>
+                    <el-button size="small" @click="resetActivityFilters">重置</el-button>
                   </el-form-item>
                 </el-form>
               </div>
-              
+
               <div class="activity-list">
                 <div v-for="activity in recentActivities" :key="activity.id" class="activity-item">
                   <div class="activity-icon" :class="activity.type">
@@ -424,7 +471,7 @@ size="small"
                   <div class="activity-details">{{ activity.details }}</div>
                 </div>
               </div>
-              
+
               <div class="activity-pagination">
                 <el-pagination
                   layout="total, prev, pager, next, jumper"
@@ -449,14 +496,23 @@ size="small"
  * 功能：管理用户的个人信息、账户设置、偏好配置、安全设置和活动记录
  */
 import { ref, computed, onMounted } from 'vue'
-import { 
-  User, Setting, Sunny, Lock, Timer, Upload, 
-  SwitchButton, Edit, Plus, Operation
+import {
+  User,
+  Setting,
+  Sunny,
+  Lock,
+  Timer,
+  Upload,
+  SwitchButton,
+  Edit,
+  Plus,
+  Operation
 } from '@element-plus/icons-vue'
 import { ElMessage } from 'element-plus'
 import type { CheckboxValueType } from 'element-plus'
 import { useUserStore } from '@/stores/modules/user'
 import { useStyleStore } from '@/stores/modules/style'
+import { userApi } from '@/api/system/user'
 
 /**
  * 组合式函数：处理表单提交和加载状态
@@ -464,7 +520,7 @@ import { useStyleStore } from '@/stores/modules/style'
  */
 function useFormHandler() {
   const loading = ref(false)
-  
+
   /**
    * 带加载状态的函数执行
    * @param {Function} fn 要执行的函数
@@ -477,7 +533,7 @@ function useFormHandler() {
       loading.value = false
     }
   }
-  
+
   return {
     loading,
     withLoading
@@ -496,14 +552,14 @@ function useApiSimulator() {
    * @returns {Promise<any>} 返回模拟的API响应
    */
   const simulateApiCall = async (data: any, delay: number = 1000): Promise<any> => {
-    return new Promise((resolve) => {
+    return new Promise(resolve => {
       setTimeout(() => {
         console.log('API调用:', data)
         resolve(data)
       }, delay)
     })
   }
-  
+
   return {
     simulateApiCall
   }
@@ -521,7 +577,7 @@ function useMessage() {
   const success = (message: string) => {
     ElMessage.success(message)
   }
-  
+
   /**
    * 错误消息
    * @param {string} message 消息内容
@@ -529,7 +585,7 @@ function useMessage() {
   const error = (message: string) => {
     ElMessage.error(message)
   }
-  
+
   /**
    * 警告消息
    * @param {string} message 消息内容
@@ -537,7 +593,7 @@ function useMessage() {
   const warning = (message: string) => {
     ElMessage.warning(message)
   }
-  
+
   /**
    * 信息消息
    * @param {string} message 消息内容
@@ -545,7 +601,7 @@ function useMessage() {
   const info = (message: string) => {
     ElMessage.info(message)
   }
-  
+
   return {
     success,
     error,
@@ -582,13 +638,19 @@ const avatarUrl = ref('') // 头像预览URL
 
 // 用户信息
 const userInfo = ref({
-  username: 'admin',
-  name: '管理员',
-  email: 'admin@example.com',
-  phone: '13800138000',
-  department: 'tech',
-  position: '系统管理员',
-  bio: '系统管理员账户，拥有所有权限'
+  userId: 0,
+  username: '',
+  nickname: '',
+  email: '',
+  phone: '',
+  avatar: '',
+  roles: [],
+  permissions: [],
+  createTime: '',
+  lastLoginTime: '',
+  department: '',
+  position: '',
+  bio: ''
 })
 
 // 密码表单
@@ -633,13 +695,13 @@ const securityMeasures = ref({
 const securityLevel = computed(() => {
   let level = 0
   const measures = securityMeasures.value
-  
+
   // 每项安全措施25分
   if (measures.twoFactorAuth) level += 25
   if (measures.emailVerification) level += 25
   if (measures.phoneVerification) level += 25
   if (measures.loginAlert) level += 25
-  
+
   return level
 })
 
@@ -699,9 +761,9 @@ const userInfoRules = ref<FormRules>({
     { required: true, message: '请输入用户名', trigger: 'blur' },
     { min: 3, max: 20, message: '用户名长度在 3 到 20 个字符之间', trigger: 'blur' }
   ],
-  name: [
-    { required: true, message: '请输入姓名', trigger: 'blur' },
-    { max: 50, message: '姓名长度不能超过 50 个字符', trigger: 'blur' }
+  nickname: [
+    { required: true, message: '请输入昵称', trigger: 'blur' },
+    { max: 50, message: '昵称长度不能超过 50 个字符', trigger: 'blur' }
   ],
   email: [
     { required: true, message: '请输入邮箱', trigger: 'blur' },
@@ -711,22 +773,16 @@ const userInfoRules = ref<FormRules>({
     { required: true, message: '请输入手机号', trigger: 'blur' },
     { pattern: /^1[3-9]\d{9}$/, message: '请输入正确的手机号', trigger: 'blur' }
   ],
-  department: [
-    { required: true, message: '请选择部门', trigger: 'change' }
-  ],
+  department: [{ required: true, message: '请选择部门', trigger: 'change' }],
   position: [
     { required: true, message: '请输入职位', trigger: 'blur' },
     { max: 50, message: '职位长度不能超过 50 个字符', trigger: 'blur' }
   ],
-  bio: [
-    { max: 200, message: '个人简介长度不能超过 200 个字符', trigger: 'blur' }
-  ]
+  bio: [{ max: 200, message: '个人简介长度不能超过 200 个字符', trigger: 'blur' }]
 })
 
 const passwordFormRules = ref<FormRules>({
-  currentPassword: [
-    { required: true, message: '请输入当前密码', trigger: 'blur' }
-  ],
+  currentPassword: [{ required: true, message: '请输入当前密码', trigger: 'blur' }],
   newPassword: [
     { required: true, message: '请输入新密码', trigger: 'blur' },
     { min: 6, message: '新密码长度不能少于 6 个字符', trigger: 'blur' }
@@ -769,68 +825,27 @@ function handleMenuSelect(key: string) {
 }
 
 /**
- * 保存用户信息
- */
-function saveUserInfo() {
-  userInfoFormRef.value.validate((valid: boolean) => {
-    if (valid) {
-      loading.value.saveUserInfo = true
-      // 模拟 API 调用
-      simulateApiCall(userInfo.value).then(() => {
-        message.success('保存成功')
-        loading.value.saveUserInfo = false
-        // 这里可以调用 API 保存用户信息
-      })
-    } else {
-      message.error('请检查表单信息')
-      return false
-    }
-  })
-}
-
-/**
  * 重置用户信息
  */
 function resetUserInfo() {
   // 重置用户信息的逻辑
   userInfo.value = {
+    userId: 1,
     username: 'admin',
-    name: '管理员',
+    nickname: '管理员',
     email: 'admin@example.com',
     phone: '13800138000',
-    department: 'tech',
-    position: '系统管理员',
-    bio: '系统管理员账户，拥有所有权限'
+    avatar: '',
+    roles: [],
+    permissions: [],
+    createTime: '',
+    lastLoginTime: '',
+    department: '',
+    position: '',
+    bio: ''
   }
   userInfoFormRef.value.resetFields()
   message.info('表单已重置')
-}
-
-/**
- * 修改密码
- */
-function changePassword() {
-  passwordFormRef.value.validate((valid: boolean) => {
-    if (valid) {
-      loading.value.changePassword = true
-      // 模拟 API 调用
-      simulateApiCall(passwordForm.value).then(() => {
-        message.success('密码修改成功')
-        // 重置表单
-        passwordForm.value = {
-          currentPassword: '',
-          newPassword: '',
-          confirmPassword: ''
-        }
-        passwordFormRef.value.resetFields()
-        loading.value.changePassword = false
-        // 这里可以调用 API 修改密码
-      })
-    } else {
-      message.error('请检查表单信息')
-      return false
-    }
-  })
 }
 
 /**
@@ -882,19 +897,19 @@ function handleAvatarChange(event: Event) {
   const input = event.target as HTMLInputElement
   if (input.files && input.files[0]) {
     const file = input.files[0]
-    
+
     // 验证文件类型
     if (!file.type.startsWith('image/')) {
       message.error('请选择图片文件')
       return
     }
-    
+
     // 验证文件大小
     if (file.size > 2 * 1024 * 1024) {
       message.error('图片大小不能超过 2MB')
       return
     }
-    
+
     // 上传头像
     uploadAvatar(file)
   }
@@ -906,18 +921,18 @@ function handleAvatarChange(event: Event) {
  */
 function uploadAvatar(file: File) {
   loading.value.uploadAvatar = true
-  
+
   // 模拟文件上传
   simulateApiCall({ file }, 1500).then(() => {
     // 创建文件读取器来显示预览
     const reader = new FileReader()
-    reader.onload = (e) => {
+    reader.onload = e => {
       avatarUrl.value = e.target?.result as string
       message.success('头像上传成功')
       loading.value.uploadAvatar = false
     }
     reader.readAsDataURL(file)
-    
+
     console.log('上传头像:', file)
     // 这里可以调用 API 上传头像
   })
@@ -931,13 +946,13 @@ function uploadAvatar(file: File) {
 function handleSecurityMeasureChange(key: string, value: CheckboxValueType) {
   const booleanValue = typeof value === 'boolean' ? value : value === 'true'
   securityMeasures.value[key] = booleanValue
-  
+
   if (booleanValue) {
     message.success('安全措施已开启')
   } else {
     message.warning('安全措施已关闭')
   }
-  
+
   console.log('安全措施变更:', key, booleanValue)
   // 这里可以调用 API 更新安全措施
 }
@@ -948,7 +963,7 @@ function handleSecurityMeasureChange(key: string, value: CheckboxValueType) {
  */
 function applyActivityFilters() {
   loading.value.loadActivities = true
-  
+
   // 模拟筛选操作
   simulateApiCall(activityFilters.value, 500).then(() => {
     console.log('应用筛选条件:', activityFilters.value)
@@ -967,7 +982,7 @@ function resetActivityFilters() {
     type: '',
     keyword: ''
   }
-  
+
   // 重新加载活动记录
   applyActivityFilters()
 }
@@ -1016,10 +1031,109 @@ function toggleTwoFactorAuth(value: boolean) {
 /**
  * 组件挂载时执行
  */
-onMounted(() => {
+onMounted(async () => {
   // 初始化数据
   console.log('个人中心页面挂载')
+  await fetchUserInfo()
 })
+
+/**
+ * 获取用户信息
+ */
+async function fetchUserInfo() {
+  try {
+    const response = await userApi.getUserInfo()
+    if (response.code === 200) {
+      userInfo.value = {
+        ...response.data,
+        department: '',
+        position: '',
+        bio: ''
+      }
+      avatarUrl.value = response.data.avatar || ''
+    } else {
+      message.error('获取用户信息失败')
+    }
+  } catch (error: any) {
+    console.error('获取用户信息失败:', error)
+    message.error(error.message || '获取用户信息失败')
+  }
+}
+
+/**
+ * 保存用户信息
+ */
+async function saveUserInfo() {
+  userInfoFormRef.value.validate((valid: boolean) => {
+    if (valid) {
+      loading.value.saveUserInfo = true
+      // 调用 API 保存用户信息
+      userApi
+        .update(userInfo.value.userId.toString(), {
+          nickname: userInfo.value.nickname,
+          email: userInfo.value.email,
+          phone: userInfo.value.phone,
+          avatar: userInfo.value.avatar
+        })
+        .then(response => {
+          if (response.code === 200) {
+            message.success('保存成功')
+          } else {
+            message.error(response.message || '保存失败')
+          }
+          loading.value.saveUserInfo = false
+        })
+        .catch(error => {
+          console.error('保存用户信息失败:', error)
+          message.error('保存失败，请稍后重试')
+          loading.value.saveUserInfo = false
+        })
+    } else {
+      message.error('请检查表单信息')
+      return false
+    }
+  })
+}
+
+/**
+ * 修改密码
+ */
+async function changePassword() {
+  passwordFormRef.value.validate((valid: boolean) => {
+    if (valid) {
+      loading.value.changePassword = true
+      // 调用 API 修改密码
+      userApi
+        .changePassword({
+          oldPassword: passwordForm.value.currentPassword,
+          newPassword: passwordForm.value.newPassword
+        })
+        .then(response => {
+          if (response.code === 200) {
+            message.success('密码修改成功')
+            // 重置表单
+            passwordForm.value = {
+              currentPassword: '',
+              newPassword: '',
+              confirmPassword: ''
+            }
+            passwordFormRef.value.resetFields()
+          } else {
+            message.error(response.message || '密码修改失败')
+          }
+          loading.value.changePassword = false
+        })
+        .catch(error => {
+          console.error('修改密码失败:', error)
+          message.error('密码修改失败，请稍后重试')
+          loading.value.changePassword = false
+        })
+    } else {
+      message.error('请检查表单信息')
+      return false
+    }
+  })
+}
 </script>
 
 <style scoped lang="scss">
@@ -1034,14 +1148,14 @@ onMounted(() => {
   padding: 32px 24px;
   background: linear-gradient(135deg, $primary-color 0%, $primary-dark 100%);
   color: #fff;
-  
+
   h1 {
     margin: 0 0 8px 0;
     font-size: $font-size-3xl;
     font-weight: $font-weight-bold;
     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   }
-  
+
   p {
     margin: 0;
     font-size: $font-size-base;
@@ -1055,7 +1169,7 @@ onMounted(() => {
   gap: 24px;
   max-width: 1400px;
   margin: 0 auto;
-  
+
   @media (max-width: $breakpoint-lg) {
     flex-direction: column;
   }
@@ -1063,7 +1177,7 @@ onMounted(() => {
 
 .profile-sidebar {
   flex: 0 0 240px;
-  
+
   @media (max-width: $breakpoint-lg) {
     flex: 1;
   }
@@ -1075,11 +1189,11 @@ onMounted(() => {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
   overflow: hidden;
   transition: all 0.3s ease;
-  
+
   &:hover {
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
   }
-  
+
   :deep(.el-menu-item) {
     display: flex;
     align-items: center;
@@ -1090,20 +1204,20 @@ onMounted(() => {
     transition: all 0.3s ease;
     position: relative;
     overflow: hidden;
-    
+
     &:last-child {
       border-bottom: none;
     }
-    
+
     &:hover {
       background-color: $bg-hover;
       transform: translateX(5px);
     }
-    
+
     &.is-active {
       background-color: rgba($primary-color, 0.1);
       color: $primary-color;
-      
+
       &::before {
         content: '';
         position: absolute;
@@ -1113,12 +1227,12 @@ onMounted(() => {
         width: 4px;
         background: linear-gradient(180deg, $primary-color, $primary-dark);
       }
-      
+
       .el-icon {
         color: $primary-color;
       }
     }
-    
+
     .el-icon {
       font-size: 18px;
       color: $text-color-secondary;
@@ -1138,7 +1252,7 @@ onMounted(() => {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
   overflow: hidden;
   transition: all 0.3s ease;
-  
+
   &:hover {
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
   }
@@ -1148,14 +1262,14 @@ onMounted(() => {
   padding: 24px;
   background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
   border-bottom: 1px solid $border-color-light;
-  
+
   h2 {
     margin: 0 0 4px 0;
     font-size: $font-size-xl;
     font-weight: $font-weight-semibold;
     color: $text-color-primary;
   }
-  
+
   p {
     margin: 0;
     font-size: $font-size-sm;
@@ -1173,13 +1287,13 @@ onMounted(() => {
   align-items: center;
   gap: 20px;
   margin-bottom: 32px;
-  
+
   .avatar-large {
     background: linear-gradient(135deg, $primary-color, $primary-dark);
     color: #fff;
     box-shadow: 0 8px 24px rgba(39, 169, 226, 0.3);
     transition: all 0.3s ease;
-    
+
     &:hover {
       transform: scale(1.05);
       box-shadow: 0 12px 32px rgba(39, 169, 226, 0.4);
@@ -1192,7 +1306,7 @@ onMounted(() => {
   line-height: 34px;
   border-radius: $border-radius-base;
   transition: all 0.3s ease;
-  
+
   &:hover {
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(39, 169, 226, 0.3);
@@ -1205,38 +1319,38 @@ onMounted(() => {
 
 .info-form {
   max-width: 600px;
-  
+
   .el-form-item {
     margin-bottom: 20px;
-    
+
     .el-input,
     .el-select {
       border-radius: $border-radius-base;
       transition: all 0.3s ease;
-      
+
       &:hover {
         box-shadow: 0 0 0 2px rgba(39, 169, 226, 0.2);
       }
-      
+
       &.is-focus {
         box-shadow: 0 0 0 3px rgba(39, 169, 226, 0.3);
       }
     }
   }
-  
+
   .el-button {
     border-radius: $border-radius-base;
     transition: all 0.3s ease;
-    
+
     &:hover {
       transform: translateY(-2px);
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     }
-    
+
     &--primary {
       background: linear-gradient(135deg, $primary-color 0%, $primary-dark 100%);
       border: none;
-      
+
       &:hover {
         box-shadow: 0 6px 16px rgba(39, 169, 226, 0.4);
       }
@@ -1247,14 +1361,14 @@ onMounted(() => {
 /* 账户设置样式 */
 .account-content {
   padding: 24px;
-  
+
   .account-card {
     margin-bottom: 24px;
     border-radius: $border-radius-lg;
     overflow: hidden;
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
     transition: all 0.3s ease;
-    
+
     &:hover {
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
     }
@@ -1267,7 +1381,7 @@ onMounted(() => {
   justify-content: space-between;
   padding: 16px 24px;
   background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-  
+
   span {
     font-size: $font-size-base;
     font-weight: $font-weight-medium;
@@ -1278,24 +1392,24 @@ onMounted(() => {
 .password-form {
   max-width: 500px;
   padding: 24px;
-  
+
   .el-form-item {
     margin-bottom: 20px;
-    
+
     .el-input {
       border-radius: $border-radius-base;
       transition: all 0.3s ease;
-      
+
       &:hover {
         box-shadow: 0 0 0 2px rgba(39, 169, 226, 0.2);
       }
     }
   }
-  
+
   .el-button {
     border-radius: $border-radius-base;
     transition: all 0.3s ease;
-    
+
     &:hover {
       transform: translateY(-2px);
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
@@ -1305,7 +1419,7 @@ onMounted(() => {
 
 .login-settings {
   padding: 24px;
-  
+
   .el-form-item {
     display: flex;
     align-items: center;
@@ -1314,26 +1428,26 @@ onMounted(() => {
     padding: 12px;
     border-radius: $border-radius-base;
     transition: all 0.3s ease;
-    
+
     &:hover {
       background-color: $bg-hover;
     }
-    
+
     &:last-child {
       margin-bottom: 0;
     }
   }
-  
+
   .switch-desc {
     font-size: $font-size-sm;
     color: $text-color-secondary;
     margin-left: 16px;
   }
-  
+
   .el-button {
     border-radius: $border-radius-base;
     transition: all 0.3s ease;
-    
+
     &:hover {
       transform: translateY(-1px);
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -1344,14 +1458,14 @@ onMounted(() => {
 /* 偏好配置样式 */
 .preference-content {
   padding: 24px;
-  
+
   .preference-card {
     margin-bottom: 24px;
     border-radius: $border-radius-lg;
     overflow: hidden;
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
     transition: all 0.3s ease;
-    
+
     &:hover {
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
     }
@@ -1365,20 +1479,20 @@ onMounted(() => {
   gap: 12px;
   padding-top: 24px;
   border-top: 1px solid $border-color-light;
-  
+
   .el-button {
     border-radius: $border-radius-base;
     transition: all 0.3s ease;
-    
+
     &:hover {
       transform: translateY(-2px);
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     }
-    
+
     &--primary {
       background: linear-gradient(135deg, $primary-color 0%, $primary-dark 100%);
       border: none;
-      
+
       &:hover {
         box-shadow: 0 6px 16px rgba(39, 169, 226, 0.4);
       }
@@ -1390,14 +1504,14 @@ onMounted(() => {
 .notification-settings {
   max-width: 500px;
   padding: 24px;
-  
+
   .el-form-item {
     margin-bottom: 20px;
-    
+
     .el-select {
       border-radius: $border-radius-base;
       transition: all 0.3s ease;
-      
+
       &:hover {
         box-shadow: 0 0 0 2px rgba(39, 169, 226, 0.2);
       }
@@ -1408,14 +1522,14 @@ onMounted(() => {
 /* 安全设置样式 */
 .security-content {
   padding: 24px;
-  
+
   .security-card {
     margin-bottom: 24px;
     border-radius: $border-radius-lg;
     overflow: hidden;
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
     transition: all 0.3s ease;
-    
+
     &:hover {
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
     }
@@ -1424,14 +1538,14 @@ onMounted(() => {
 
 .security-level {
   padding: 24px;
-  
+
   .level-indicator {
     margin-bottom: 16px;
-    
+
     .el-progress {
       .el-progress__bar {
         border-radius: 10px;
-        
+
         .el-progress__inner {
           border-radius: 10px;
           box-shadow: 0 0 10px rgba(39, 169, 226, 0.5);
@@ -1439,7 +1553,7 @@ onMounted(() => {
       }
     }
   }
-  
+
   .level-desc {
     p {
       margin: 0;
@@ -1452,7 +1566,7 @@ onMounted(() => {
 
 .security-measures {
   padding: 24px;
-  
+
   .measure-item {
     display: flex;
     align-items: center;
@@ -1461,16 +1575,16 @@ onMounted(() => {
     padding: 12px;
     border-radius: $border-radius-base;
     transition: all 0.3s ease;
-    
+
     &:hover {
       background-color: $bg-hover;
     }
-    
+
     &:last-child {
       margin-bottom: 0;
     }
   }
-  
+
   .measure-desc {
     font-size: $font-size-sm;
     color: $text-color-secondary;
@@ -1490,33 +1604,33 @@ onMounted(() => {
   border-radius: $border-radius-lg;
   border: 1px solid $border-color-light;
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
-  
+
   .filters-form {
     display: flex;
     flex-wrap: wrap;
     gap: 16px;
     align-items: end;
   }
-  
+
   .el-form-item {
     margin-bottom: 0;
-    
+
     .el-input,
     .el-select,
     .el-date-picker {
       border-radius: $border-radius-base;
       transition: all 0.3s ease;
-      
+
       &:hover {
         box-shadow: 0 0 0 2px rgba(39, 169, 226, 0.2);
       }
     }
   }
-  
+
   .el-button {
     border-radius: $border-radius-base;
     transition: all 0.3s ease;
-    
+
     &:hover {
       transform: translateY(-2px);
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
@@ -1537,12 +1651,12 @@ onMounted(() => {
   transition: all 0.3s ease;
   border-radius: $border-radius-base;
   margin-bottom: 8px;
-  
+
   &:last-child {
     border-bottom: none;
     margin-bottom: 0;
   }
-  
+
   &:hover {
     background-color: $bg-hover;
     transform: translateX(5px);
@@ -1558,29 +1672,29 @@ onMounted(() => {
   border-radius: 50%;
   font-size: 18px;
   transition: all 0.3s ease;
-  
+
   &:hover {
     transform: scale(1.1);
   }
-  
+
   &.login {
     background-color: rgba($success, 0.1);
     color: $success;
     box-shadow: 0 0 10px rgba(103, 194, 58, 0.3);
   }
-  
+
   &.update {
     background-color: rgba($warning, 0.1);
     color: $warning;
     box-shadow: 0 0 10px rgba(230, 162, 60, 0.3);
   }
-  
+
   &.create {
     background-color: rgba($primary-color, 0.1);
     color: $primary-color;
     box-shadow: 0 0 10px rgba(39, 169, 226, 0.3);
   }
-  
+
   &.default {
     background-color: rgba($info, 0.1);
     color: $info;
@@ -1618,17 +1732,17 @@ onMounted(() => {
   display: flex;
   justify-content: center;
   margin-top: 24px;
-  
+
   .el-pagination {
     .el-pager li {
       border-radius: $border-radius-sm;
       transition: all 0.3s ease;
-      
+
       &.is-active {
         background: linear-gradient(135deg, $primary-color 0%, $primary-dark 100%);
         border-color: $primary-color;
       }
-      
+
       &:hover:not(.is-active) {
         color: $primary-color;
         transform: translateY(-1px);
@@ -1642,7 +1756,7 @@ onMounted(() => {
   .profile-content {
     flex-direction: column;
   }
-  
+
   .profile-sidebar {
     flex: 1;
   }
@@ -1652,16 +1766,16 @@ onMounted(() => {
   .profile-header {
     padding: 24px 16px;
   }
-  
+
   .profile-content {
     padding: 16px;
     gap: 16px;
   }
-  
+
   .profile-sidebar {
     flex: 1;
   }
-  
+
   .info-content,
   .account-content,
   .preference-content,
@@ -1669,20 +1783,20 @@ onMounted(() => {
   .activity-content {
     padding: 16px;
   }
-  
+
   .info-avatar {
     flex-direction: column;
     align-items: flex-start;
     gap: 12px;
   }
-  
+
   .info-form,
   .password-form,
   .interface-settings,
   .notification-settings {
     max-width: 100%;
   }
-  
+
   /* 活动筛选响应式 */
   .activity-filters {
     .filters-form {
@@ -1690,7 +1804,7 @@ onMounted(() => {
       align-items: stretch;
       gap: 12px;
     }
-    
+
     .el-form-item {
       margin-bottom: 0;
     }
@@ -1703,34 +1817,34 @@ onMounted(() => {
       font-size: $font-size-2xl;
     }
   }
-  
+
   .profile-sidebar {
     flex: 1;
   }
-  
+
   .profile-menu {
     :deep(.el-menu-item) {
       padding: 12px 16px;
-      
+
       .el-icon {
         font-size: $font-size-base;
       }
     }
   }
-  
+
   /* 活动项目响应式 */
   .activity-item {
     flex-direction: column;
     gap: 12px;
     padding: 16px;
   }
-  
+
   .activity-icon {
     flex: 0 0 36px;
     height: 36px;
     font-size: 16px;
   }
-  
+
   /* 分页响应式 */
   .activity-pagination {
     .el-pagination {
@@ -1738,7 +1852,7 @@ onMounted(() => {
       font-size: 12px;
     }
   }
-  
+
   /* 卡片响应式 */
   .account-card,
   .preference-card,

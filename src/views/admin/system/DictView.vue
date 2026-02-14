@@ -5,13 +5,16 @@
       <h2 class="page-title">字典管理</h2>
       <div class="header-actions">
         <el-button type="success" @click="handleExportDict">
-          <el-icon><Download /></el-icon> 导出
+          <el-icon><Download /></el-icon>
+          导出
         </el-button>
         <el-button type="info" @click="handleImportDict">
-          <el-icon><Upload /></el-icon> 导入
+          <el-icon><Upload /></el-icon>
+          导入
         </el-button>
         <el-button type="primary" @click="handleAddDict">
-          <el-icon><Plus /></el-icon> 新增字典
+          <el-icon><Plus /></el-icon>
+          新增字典
         </el-button>
       </div>
     </div>
@@ -26,17 +29,24 @@
           <el-input v-model="filterForm.type" placeholder="请输入字典类型" clearable />
         </el-form-item>
         <el-form-item label="状态">
-          <el-select v-model="filterForm.status" placeholder="请选择状态" clearable popper-append-to-body>
+          <el-select
+            v-model="filterForm.status"
+            placeholder="请选择状态"
+            clearable
+            popper-append-to-body
+          >
             <el-option label="启用" value="enabled" />
             <el-option label="禁用" value="disabled" />
           </el-select>
         </el-form-item>
         <el-form-item>
           <el-button type="primary" @click="handleSearch">
-            <el-icon><Search /></el-icon> 搜索
+            <el-icon><Search /></el-icon>
+            搜索
           </el-button>
           <el-button @click="handleReset">
-            <el-icon><RefreshRight /></el-icon> 重置
+            <el-icon><RefreshRight /></el-icon>
+            重置
           </el-button>
         </el-form-item>
       </el-form>
@@ -51,7 +61,11 @@
           <template #default="scope">
             <div class="dict-info">
               <span class="dict-name">{{ scope.row.name }}</span>
-              <el-tag :type="scope.row.status === 'enabled' ? 'success' : 'warning'" size="small" class="dict-status">
+              <el-tag
+                :type="scope.row.status === 'enabled' ? 'success' : 'warning'"
+                size="small"
+                class="dict-status"
+              >
                 {{ scope.row.status === 'enabled' ? '启用' : '禁用' }}
               </el-tag>
             </div>
@@ -72,23 +86,28 @@
           <template #default="scope">
             <div class="action-buttons">
               <el-button
-type="primary"
-size="small"
-class="action-btn"
-@click="handleViewDict(scope.row)">
-                <el-icon><View /></el-icon> 查看
+                type="primary"
+                size="small"
+                class="action-btn"
+                @click="handleViewDict(scope.row)"
+              >
+                <el-icon><View /></el-icon>
+                查看
               </el-button>
               <el-dropdown class="action-dropdown">
                 <el-button size="small" class="action-btn">
-                  更多 <el-icon class="el-icon--right"><ArrowDown /></el-icon>
+                  更多
+                  <el-icon class="el-icon--right"><ArrowDown /></el-icon>
                 </el-button>
                 <template #dropdown>
                   <el-dropdown-menu>
                     <el-dropdown-item @click="handleEditDict(scope.row)">
-                      <el-icon><Edit /></el-icon> 编辑
+                      <el-icon><Edit /></el-icon>
+                      编辑
                     </el-dropdown-item>
                     <el-dropdown-item @click="handleViewDictItems(scope.row)">
-                      <el-icon><List /></el-icon> 字典项管理
+                      <el-icon><List /></el-icon>
+                      字典项管理
                     </el-dropdown-item>
                     <el-dropdown-item divided @click="handleToggleStatus(scope.row)">
                       <el-icon>
@@ -96,8 +115,13 @@ class="action-btn"
                       </el-icon>
                       {{ scope.row.status === 'enabled' ? '禁用字典' : '启用字典' }}
                     </el-dropdown-item>
-                    <el-dropdown-item divided style="color: #ef4444" @click="handleDeleteDict(scope.row.id)">
-                      <el-icon><Delete /></el-icon> 删除字典
+                    <el-dropdown-item
+                      divided
+                      style="color: #ef4444"
+                      @click="handleDeleteDict(scope.row.id)"
+                    >
+                      <el-icon><Delete /></el-icon>
+                      删除字典
                     </el-dropdown-item>
                   </el-dropdown-menu>
                 </template>
@@ -128,12 +152,7 @@ class="action-btn"
       width="500px"
       destroy-on-close
     >
-      <el-form
-        ref="dictFormRef"
-        :model="dictForm"
-        :rules="dictFormRules"
-        label-width="100px"
-      >
+      <el-form ref="dictFormRef" :model="dictForm" :rules="dictFormRules" label-width="100px">
         <el-form-item label="字典名称" prop="name">
           <el-input v-model="dictForm.name" placeholder="请输入字典名称" />
         </el-form-item>
@@ -142,10 +161,11 @@ class="action-btn"
         </el-form-item>
         <el-form-item label="字典描述" prop="description">
           <el-input
-v-model="dictForm.description"
-type="textarea"
-:rows="3"
-placeholder="请输入字典描述" />
+            v-model="dictForm.description"
+            type="textarea"
+            :rows="3"
+            placeholder="请输入字典描述"
+          />
         </el-form-item>
         <el-form-item label="状态" prop="status">
           <el-radio-group v-model="dictForm.status">
@@ -157,9 +177,7 @@ placeholder="请输入字典描述" />
       <template #footer>
         <span class="dialog-footer">
           <el-button @click="dictDialogVisible = false">取消</el-button>
-          <el-button type="primary" :loading="savingDict" @click="handleSaveDict">
-            确定
-          </el-button>
+          <el-button type="primary" :loading="savingDict" @click="handleSaveDict">确定</el-button>
         </span>
       </template>
     </el-dialog>
@@ -194,10 +212,11 @@ placeholder="请输入字典描述" />
         </el-form-item>
         <el-form-item label="描述" prop="description">
           <el-input
-v-model="dictItemForm.description"
-type="textarea"
-:rows="2"
-placeholder="请输入描述" />
+            v-model="dictItemForm.description"
+            type="textarea"
+            :rows="2"
+            placeholder="请输入描述"
+          />
         </el-form-item>
       </el-form>
       <template #footer>
@@ -223,7 +242,8 @@ placeholder="请输入描述" />
             <div class="card-header">
               <span>字典项列表</span>
               <el-button type="primary" size="small" @click="handleAddDictItem">
-                <el-icon><Plus /></el-icon> 新增字典项
+                <el-icon><Plus /></el-icon>
+                新增字典项
               </el-button>
             </div>
           </template>
@@ -258,10 +278,12 @@ placeholder="请输入描述" />
             <el-table-column label="操作" width="150" fixed="right">
               <template #default="scope">
                 <el-button type="primary" size="small" @click="handleEditDictItem(scope.row)">
-                  <el-icon><Edit /></el-icon> 编辑
+                  <el-icon><Edit /></el-icon>
+                  编辑
                 </el-button>
                 <el-button type="danger" size="small" @click="handleDeleteDictItem(scope.row.id)">
-                  <el-icon><Delete /></el-icon> 删除
+                  <el-icon><Delete /></el-icon>
+                  删除
                 </el-button>
               </template>
             </el-table-column>
@@ -279,7 +301,20 @@ placeholder="请输入描述" />
 
 <script setup lang="ts">
 import { ref, reactive, onMounted } from 'vue'
-import { Plus, Search, RefreshRight, Download, Upload, Edit, Delete, View, List, SwitchButton, Check, ArrowDown } from '@element-plus/icons-vue'
+import {
+  Plus,
+  Search,
+  RefreshRight,
+  Download,
+  Upload,
+  Edit,
+  Delete,
+  View,
+  List,
+  SwitchButton,
+  Check,
+  ArrowDown
+} from '@element-plus/icons-vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
 // 响应式数据
@@ -369,7 +404,7 @@ const loadDictList = async () => {
     // })
     // dictList.value = response.data.list
     // pagination.total = response.data.total
-    
+
     // 模拟数据
     dictList.value = [
       {
@@ -413,17 +448,16 @@ const loadDictList = async () => {
         updateTime: '2026-01-01 00:00:00'
       }
     ]
-  } catch (_error) {
-  }
+  } catch (_error) {}
 }
 
 // 加载字典项
-const loadDictItems = async (dictId) => {
+const loadDictItems = async dictId => {
   try {
     // 实际项目中这里会调用API获取字典项数据
     // const response = await request.get(`/dict/items/${dictId}`)
     // dictItems.value = response.data
-    
+
     // 模拟数据
     if (dictId === '1') {
       // 用户状态
@@ -543,8 +577,7 @@ const loadDictItems = async (dictId) => {
     } else {
       dictItems.value = []
     }
-  } catch (_error) {
-  }
+  } catch (_error) {}
 }
 
 // 搜索
@@ -577,7 +610,7 @@ const handleAddDict = () => {
 }
 
 // 处理查看字典
-const handleViewDict = (row) => {
+const handleViewDict = row => {
   isEditDict.value = true
   Object.assign(dictForm, {
     id: row.id,
@@ -590,7 +623,7 @@ const handleViewDict = (row) => {
 }
 
 // 处理编辑字典
-const handleEditDict = (row) => {
+const handleEditDict = row => {
   isEditDict.value = true
   Object.assign(dictForm, {
     id: row.id,
@@ -608,14 +641,14 @@ const handleSaveDict = async () => {
   try {
     await dictFormRef.value.validate()
     savingDict.value = true
-    
+
     // 实际项目中调用API
     // if (isEditDict.value) {
     //   await dictApi.update(dictForm)
     // } else {
     //   await dictApi.create(dictForm)
     // }
-    
+
     ElMessage.success(isEditDict.value ? '编辑成功' : '新增成功')
     dictDialogVisible.value = false
     loadDictList()
@@ -629,7 +662,7 @@ const handleSaveDict = async () => {
 }
 
 // 处理查看字典项
-const handleViewDictItems = (row) => {
+const handleViewDictItems = row => {
   currentDict.value = row
   dictItemsDialogVisible.value = true
   loadDictItems(row.id)
@@ -650,7 +683,7 @@ const handleAddDictItem = () => {
 }
 
 // 处理编辑字典项
-const handleEditDictItem = (row) => {
+const handleEditDictItem = row => {
   isEditDictItem.value = true
   Object.assign(dictItemForm, {
     id: row.id,
@@ -669,14 +702,14 @@ const handleSaveDictItem = async () => {
   try {
     await dictItemFormRef.value.validate()
     savingDictItem.value = true
-    
+
     // 实际项目中调用API
     // if (isEditDictItem.value) {
     //   await dictApi.updateItem(dictItemForm)
     // } else {
     //   await dictApi.createItem(currentDict.value.id, dictItemForm)
     // }
-    
+
     ElMessage.success(isEditDictItem.value ? '编辑成功' : '新增成功')
     dictItemDialogVisible.value = false
     loadDictItems(currentDict.value.id)
@@ -690,17 +723,17 @@ const handleSaveDictItem = async () => {
 }
 
 // 处理字典项排序变化
-const handleDictItemSortChange = (row) => {
+const handleDictItemSortChange = row => {
   // 实际项目中这里会调用API更新字典项排序
 }
 
 // 处理字典项状态变化
-const handleDictItemStatusChange = (row) => {
+const handleDictItemStatusChange = row => {
   // 实际项目中这里会调用API更新字典项状态
 }
 
 // 处理删除字典项
-const handleDeleteDictItem = async (id) => {
+const handleDeleteDictItem = async id => {
   try {
     await ElMessageBox.confirm('确定要删除该字典项吗？删除后不可恢复', '删除确认', {
       confirmButtonText: '确定',
@@ -719,13 +752,13 @@ const handleDeleteDictItem = async (id) => {
 }
 
 // 处理切换字典状态
-const handleToggleStatus = (row) => {
+const handleToggleStatus = row => {
   // 实际项目中这里会调用API切换字典状态
   loadDictList()
 }
 
 // 处理删除字典
-const handleDeleteDict = async (id) => {
+const handleDeleteDict = async id => {
   try {
     await ElMessageBox.confirm('确定要删除该字典吗？删除后不可恢复', '删除确认', {
       confirmButtonText: '确定',
@@ -755,7 +788,7 @@ const handleExportDict = async () => {
     link.download = `字典数据_${new Date().toISOString().split('T')[0]}.json`
     link.click()
     URL.revokeObjectURL(url)
-    
+
     ElMessage.success('字典数据导出成功')
   } catch (_error) {
     ElMessage.error('导出字典失败')
@@ -769,13 +802,13 @@ const handleImportDict = () => {
 }
 
 // 分页大小变化
-const handleSizeChange = (size) => {
+const handleSizeChange = size => {
   pagination.pageSize = size
   handleSearch()
 }
 
 // 当前页变化
-const handleCurrentChange = (current) => {
+const handleCurrentChange = current => {
   pagination.currentPage = current
   handleSearch()
 }

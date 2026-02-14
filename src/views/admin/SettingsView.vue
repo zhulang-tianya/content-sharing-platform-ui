@@ -4,10 +4,12 @@
       <h2 class="page-title">系统设置</h2>
       <div class="page-actions">
         <el-button type="primary" @click="handleSubmit">
-          <el-icon><Check /></el-icon> 保存设置
+          <el-icon><Check /></el-icon>
+          保存设置
         </el-button>
         <el-button @click="handleReset">
-          <el-icon><Refresh /></el-icon> 重置
+          <el-icon><Refresh /></el-icon>
+          重置
         </el-button>
       </div>
     </div>
@@ -18,18 +20,27 @@
           <el-tab-pane label="基本设置" name="basic">
             <el-form :model="settingsForm" label-width="120px" class="settings-form">
               <el-form-item label="系统名称">
-                <el-input v-model="settingsForm.systemName" placeholder="请输入系统名称" style="width: 400px" />
+                <el-input
+                  v-model="settingsForm.systemName"
+                  placeholder="请输入系统名称"
+                  style="width: 400px"
+                />
               </el-form-item>
               <el-form-item label="系统标题">
-                <el-input v-model="settingsForm.systemTitle" placeholder="请输入系统标题" style="width: 400px" />
+                <el-input
+                  v-model="settingsForm.systemTitle"
+                  placeholder="请输入系统标题"
+                  style="width: 400px"
+                />
               </el-form-item>
               <el-form-item label="系统描述">
                 <el-input
-v-model="settingsForm.systemDescription"
-type="textarea"
-:rows="3"
-placeholder="请输入系统描述"
-style="width: 400px" />
+                  v-model="settingsForm.systemDescription"
+                  type="textarea"
+                  :rows="3"
+                  placeholder="请输入系统描述"
+                  style="width: 400px"
+                />
               </el-form-item>
               <el-form-item label="系统状态">
                 <el-switch v-model="settingsForm.systemStatus" />
@@ -39,11 +50,12 @@ style="width: 400px" />
               </el-form-item>
               <el-form-item v-if="settingsForm.maintenanceMode" label="维护提示">
                 <el-input
-v-model="settingsForm.maintenanceMessage"
-type="textarea"
-:rows="3"
-placeholder="请输入维护提示信息"
-style="width: 400px" />
+                  v-model="settingsForm.maintenanceMessage"
+                  type="textarea"
+                  :rows="3"
+                  placeholder="请输入维护提示信息"
+                  style="width: 400px"
+                />
               </el-form-item>
             </el-form>
           </el-tab-pane>
@@ -79,13 +91,21 @@ style="width: 400px" />
                 <el-switch v-model="emailSettings.enabled" />
               </el-form-item>
               <el-form-item v-if="emailSettings.enabled" label="SMTP服务器">
-                <el-input v-model="emailSettings.smtpHost" placeholder="请输入SMTP服务器地址" style="width: 400px" />
+                <el-input
+                  v-model="emailSettings.smtpHost"
+                  placeholder="请输入SMTP服务器地址"
+                  style="width: 400px"
+                />
               </el-form-item>
               <el-form-item v-if="emailSettings.enabled" label="SMTP端口">
                 <el-input-number v-model="emailSettings.smtpPort" :min="1" :max="65535" />
               </el-form-item>
               <el-form-item v-if="emailSettings.enabled" label="发件人邮箱">
-                <el-input v-model="emailSettings.fromEmail" placeholder="请输入发件人邮箱" style="width: 400px" />
+                <el-input
+                  v-model="emailSettings.fromEmail"
+                  placeholder="请输入发件人邮箱"
+                  style="width: 400px"
+                />
               </el-form-item>
             </el-form>
           </el-tab-pane>
@@ -161,7 +181,12 @@ const cacheSettings = reactive({
 })
 
 const handleSubmit = () => {
-  console.log('提交设置:', { basic: settingsForm, security: securitySettings, email: emailSettings, cache: cacheSettings })
+  console.log('提交设置:', {
+    basic: settingsForm,
+    security: securitySettings,
+    email: emailSettings,
+    cache: cacheSettings
+  })
   ElMessage.success('保存成功')
 }
 

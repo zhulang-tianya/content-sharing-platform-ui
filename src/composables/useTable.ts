@@ -16,11 +16,7 @@ export function useTable<T = any>(
   fetchFn: (params: { pageNum: number; pageSize: number }) => Promise<{ list: T[]; total: number }>,
   options: UseTableOptions = {}
 ) {
-  const {
-    defaultPageSize = 10,
-    defaultPageNum = 1,
-    immediate = true
-  } = options
+  const { defaultPageSize = 10, defaultPageNum = 1, immediate = true } = options
 
   const loading = ref(false)
   const dataSource = ref<T[]>([])

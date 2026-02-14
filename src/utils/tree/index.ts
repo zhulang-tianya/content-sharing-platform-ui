@@ -14,10 +14,7 @@ interface TreeOptions {
   rootId?: string | number | null
 }
 
-export function arrayToTree<T extends TreeItem>(
-  items: T[],
-  options: TreeOptions = {}
-): T[] {
+export function arrayToTree<T extends TreeItem>(items: T[], options: TreeOptions = {}): T[] {
   const {
     idKey = 'id',
     parentIdKey = 'parentId',
@@ -49,15 +46,12 @@ export function arrayToTree<T extends TreeItem>(
   return result
 }
 
-export function treeToArray<T extends TreeItem>(
-  tree: T[],
-  options: TreeOptions = {}
-): T[] {
+export function treeToArray<T extends TreeItem>(tree: T[], options: TreeOptions = {}): T[] {
   const { childrenKey = 'children' } = options
   const result: T[] = []
 
   function flatten(items: T[]) {
-    items.forEach((item) => {
+    items.forEach(item => {
       const { [childrenKey]: children, ...rest } = item
       result.push(rest as T)
       if (children && children.length > 0) {
@@ -101,8 +95,8 @@ export function filterTree<T extends TreeItem>(
   const { childrenKey = 'children' } = options
 
   return tree
-    .filter((node) => predicate(node))
-    .map((node) => {
+    .filter(node => predicate(node))
+    .map(node => {
       if (node[childrenKey] && node[childrenKey].length > 0) {
         return {
           ...node,
@@ -120,7 +114,7 @@ export function mapTree<T extends TreeItem, R extends Record<string, any>>(
 ): R[] {
   const { childrenKey = 'children' } = options
 
-  return tree.map((node) => {
+  return tree.map(node => {
     const mappedNode = mapper(node)
     const result = { ...mappedNode } as Record<string, any>
     if (node[childrenKey] && node[childrenKey].length > 0) {
@@ -138,7 +132,7 @@ export function eachTree<T extends TreeItem>(
   const { childrenKey = 'children' } = options
 
   function traverse(nodes: T[], level: number = 0, parent: Nullable<T> = null) {
-    nodes.forEach((node) => {
+    nodes.forEach(node => {
       callback(node, level, parent)
       if (node[childrenKey] && node[childrenKey].length > 0) {
         traverse(node[childrenKey] as T[], level + 1, node)
@@ -149,15 +143,12 @@ export function eachTree<T extends TreeItem>(
   traverse(tree)
 }
 
-export function getTreeDepth<T extends TreeItem>(
-  tree: T[],
-  options: TreeOptions = {}
-): number {
+export function getTreeDepth<T extends TreeItem>(tree: T[], options: TreeOptions = {}): number {
   const { childrenKey = 'children' } = options
   let maxDepth = 0
 
   function traverse(nodes: T[], depth: number) {
-    nodes.forEach((node) => {
+    nodes.forEach(node => {
       if (depth > maxDepth) {
         maxDepth = depth
       }
@@ -171,15 +162,12 @@ export function getTreeDepth<T extends TreeItem>(
   return maxDepth
 }
 
-export function getTreeLeafNodes<T extends TreeItem>(
-  tree: T[],
-  options: TreeOptions = {}
-): T[] {
+export function getTreeLeafNodes<T extends TreeItem>(tree: T[], options: TreeOptions = {}): T[] {
   const { childrenKey = 'children' } = options
   const result: T[] = []
 
   function traverse(nodes: T[]) {
-    nodes.forEach((node) => {
+    nodes.forEach(node => {
       if (!node[childrenKey] || node[childrenKey].length === 0) {
         result.push(node)
       } else {

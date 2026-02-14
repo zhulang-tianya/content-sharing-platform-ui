@@ -25,7 +25,7 @@ const route = useRoute()
 const breadcrumbs = ref<BreadcrumbItem[]>([])
 
 function generateBreadcrumbs() {
-  const matched = route.matched.filter((item) => item.meta && item.meta.title)
+  const matched = route.matched.filter(item => item.meta && item.meta.title)
   const result: BreadcrumbItem[] = [
     {
       path: '/admin/dashboard',
@@ -33,7 +33,7 @@ function generateBreadcrumbs() {
     }
   ]
 
-  matched.forEach((item) => {
+  matched.forEach(item => {
     if (item.path !== '/admin/dashboard') {
       result.push({
         path: item.path,

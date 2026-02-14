@@ -17,35 +17,35 @@ export interface Category {
 
 export const categoryApi = {
   getList: (params?: { name?: string; status?: number }) => {
-    return get<ApiResponse<Category[]>>('/category/list', params)
+    return get<any, ApiResponse<Category[]>>('/category/list', params)
   },
 
   getTree: () => {
-    return get<ApiResponse<Category[]>>('/category/tree')
+    return get<any, ApiResponse<Category[]>>('/category/tree')
   },
 
   getById: (id: string) => {
-    return get<ApiResponse<Category>>(`/category/${id}`)
+    return get<any, ApiResponse<Category>>(`/category/${id}`)
   },
 
   create: (data: Partial<Category>) => {
-    return post<ApiResponse<Category>>('/category', data)
+    return post<any, ApiResponse<Category>>('/category', data)
   },
 
   update: (id: string, data: Partial<Category>) => {
-    return put<ApiResponse<Category>>(`/category/${id}`, data)
+    return put<any, ApiResponse<Category>>(`/category/${id}`, data)
   },
 
   delete: (id: string) => {
-    return del<ApiResponse<void>>(`/category/${id}`)
+    return del<any, ApiResponse<void>>(`/category/${id}`)
   },
 
   batchDelete: (ids: string[]) => {
-    return post<ApiResponse<void>>('/category/batch-delete', { ids })
+    return post<any, ApiResponse<void>>('/category/batch-delete', { ids })
   },
 
   updateStatus: (id: string, status: number) => {
-    return put<ApiResponse<void>>(`/category/${id}/status`, { status })
+    return put<any, ApiResponse<void>>(`/category/${id}/status`, { status })
   }
 }
 

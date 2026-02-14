@@ -79,10 +79,11 @@
             </div>
           </template>
           <ChartComponent
-type="line"
-:x-axis="visitChartData.xAxis"
-:series="visitChartData.series"
-:height="320" />
+            type="line"
+            :x-axis="visitChartData.xAxis"
+            :series="visitChartData.series"
+            :height="320"
+          />
         </el-card>
       </div>
 
@@ -108,11 +109,7 @@ type="line"
                 <h3>最近动态</h3>
                 <span class="card-subtitle">实时活动记录</span>
               </div>
-              <el-button
-link
-type="primary"
-size="small"
-@click="handleViewAllActivity">
+              <el-button link type="primary" size="small" @click="handleViewAllActivity">
                 查看全部
               </el-button>
             </div>
@@ -178,15 +175,23 @@ import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import ChartComponent from '@/components/ChartComponent.vue'
 import { useUserStore } from '@/stores/modules/user'
-import { 
-  Plus, DataLine, User, Document, ChatDotRound, View,
-  Top, Bottom, CircleCheck, Setting
+import {
+  Plus,
+  DataLine,
+  User,
+  Document,
+  ChatDotRound,
+  View,
+  Top,
+  Bottom,
+  CircleCheck,
+  Setting
 } from '@element-plus/icons-vue'
 
 const router = useRouter()
 const userStore = useUserStore()
 
-const userName = computed(() => userStore.getUserInfo?.name || '管理员')
+const userName = computed(() => userStore.getUserInfo?.nickname || '管理员')
 const chartPeriod = ref('30')
 
 const getGreeting = computed(() => {
@@ -261,11 +266,29 @@ interface ActivityItem {
 }
 
 const activities = ref<ActivityItem[]>([
-  { title: '发布了新文章「Vue 3 最佳实践」', user: '张三', time: '5分钟前', type: 'success', icon: 'CircleCheck' },
-  { title: '评论了「系统架构设计」', user: '李四', time: '15分钟前', type: 'info', icon: 'ChatDotRound' },
+  {
+    title: '发布了新文章「Vue 3 最佳实践」',
+    user: '张三',
+    time: '5分钟前',
+    type: 'success',
+    icon: 'CircleCheck'
+  },
+  {
+    title: '评论了「系统架构设计」',
+    user: '李四',
+    time: '15分钟前',
+    type: 'info',
+    icon: 'ChatDotRound'
+  },
   { title: '创建了新用户账号', user: '管理员', time: '1小时前', type: 'warning', icon: 'User' },
   { title: '更新了系统配置', user: '管理员', time: '2小时前', type: 'primary', icon: 'Setting' },
-  { title: '审核通过了内容发布', user: '王五', time: '3小时前', type: 'success', icon: 'CircleCheck' }
+  {
+    title: '审核通过了内容发布',
+    user: '王五',
+    time: '3小时前',
+    type: 'success',
+    icon: 'CircleCheck'
+  }
 ])
 
 interface RankingItem {
@@ -305,14 +328,14 @@ function generateVisitData() {
   const series: number[] = []
   const days = parseInt(chartPeriod.value)
   const today = new Date()
-  
+
   for (let i = days - 1; i >= 0; i--) {
     const date = new Date(today)
     date.setDate(today.getDate() - i)
     xAxis.push(`${date.getMonth() + 1}/${date.getDate()}`)
     series.push(Math.floor(Math.random() * 5000) + 2000)
   }
-  
+
   visitChartData.value = { xAxis, series }
 }
 
@@ -371,7 +394,7 @@ onMounted(() => {
   padding: $spacing-8;
   color: #fff;
   box-shadow: 0 15px 35px rgba(39, 169, 226, 0.3);
-  
+
   @media (max-width: $breakpoint-md) {
     flex-direction: column;
     gap: $spacing-4;
@@ -411,36 +434,36 @@ onMounted(() => {
 .quick-actions {
   display: flex;
   gap: $spacing-3;
-  
+
   @media (max-width: $breakpoint-md) {
     margin-top: $spacing-4;
   }
-  
+
   .el-button {
     border-radius: $border-radius-base;
     transition: all 0.3s ease;
-    
+
     &:hover {
       transform: translateY(-2px);
       box-shadow: 0 4px 12px rgba(255, 255, 255, 0.3);
     }
-    
+
     &--primary {
       background: rgba(255, 255, 255, 0.2);
       border: 1px solid rgba(255, 255, 255, 0.3);
       color: #fff;
-      
+
       &:hover {
         background: rgba(255, 255, 255, 0.3);
         box-shadow: 0 6px 16px rgba(255, 255, 255, 0.4);
       }
     }
-    
+
     &--default {
       background: rgba(255, 255, 255, 0.1);
       border: 1px solid rgba(255, 255, 255, 0.2);
       color: #fff;
-      
+
       &:hover {
         background: rgba(255, 255, 255, 0.2);
         box-shadow: 0 4px 12px rgba(255, 255, 255, 0.3);
@@ -454,11 +477,11 @@ onMounted(() => {
   grid-template-columns: repeat(4, 1fr);
   gap: $spacing-5;
   margin-bottom: $spacing-6;
-  
+
   @media (max-width: $breakpoint-xl) {
     grid-template-columns: repeat(2, 1fr);
   }
-  
+
   @media (max-width: $breakpoint-md) {
     grid-template-columns: 1fr;
   }
@@ -472,12 +495,12 @@ onMounted(() => {
   transition: all 0.3s ease;
   position: relative;
   overflow: hidden;
-  
+
   &:hover {
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
     transform: translateY(-5px);
   }
-  
+
   &::before {
     content: '';
     position: absolute;
@@ -506,7 +529,7 @@ onMounted(() => {
   color: #fff;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   transition: all 0.3s ease;
-  
+
   &:hover {
     transform: scale(1.1);
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
@@ -522,7 +545,7 @@ onMounted(() => {
   font-size: $font-size-xs;
   font-weight: $font-weight-medium;
   transition: all 0.3s ease;
-  
+
   &:hover {
     transform: translateY(-1px);
   }
@@ -552,7 +575,7 @@ onMounted(() => {
   line-height: 1.2;
   margin-bottom: $spacing-1;
   transition: all 0.3s ease;
-  
+
   &:hover {
     transform: scale(1.05);
   }
@@ -575,10 +598,10 @@ onMounted(() => {
   svg {
     width: 100%;
     height: 100%;
-    
+
     polyline {
       transition: all 0.3s ease;
-      
+
       &:hover {
         stroke-width: 3;
         opacity: 0.8;
@@ -591,7 +614,7 @@ onMounted(() => {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   gap: $spacing-5;
-  
+
   @media (max-width: $breakpoint-xl) {
     .chart-section {
       grid-column: span 12;
@@ -601,7 +624,7 @@ onMounted(() => {
 
 .chart-section {
   grid-column: span 6;
-  
+
   &.wide {
     grid-column: span 12;
   }
@@ -613,7 +636,7 @@ onMounted(() => {
   overflow: hidden;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
   transition: all 0.3s ease;
-  
+
   &:hover {
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
   }
@@ -655,11 +678,11 @@ onMounted(() => {
     .el-radio-button {
       border-radius: $border-radius-base;
       transition: all 0.3s ease;
-      
+
       &:hover {
         transform: translateY(-1px);
       }
-      
+
       &.is-active {
         .el-radio-button__inner {
           background: linear-gradient(135deg, $primary-color 0%, $primary-dark 100%);
@@ -691,7 +714,7 @@ onMounted(() => {
   transition: all 0.3s ease;
   background: rgba(255, 255, 255, 0.8);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-  
+
   &:hover {
     background: $bg-hover;
     transform: translateX(5px);
@@ -709,28 +732,28 @@ onMounted(() => {
   flex-shrink: 0;
   transition: all 0.3s ease;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  
+
   &:hover {
     transform: scale(1.1);
   }
-  
-  &.success { 
-    background: rgba($success, 0.1); 
+
+  &.success {
+    background: rgba($success, 0.1);
     color: $success;
     box-shadow: 0 2px 8px rgba(103, 194, 58, 0.2);
   }
-  &.info { 
-    background: rgba($info, 0.1); 
+  &.info {
+    background: rgba($info, 0.1);
     color: $info;
     box-shadow: 0 2px 8px rgba(144, 147, 153, 0.2);
   }
-  &.warning { 
-    background: rgba($warning, 0.1); 
+  &.warning {
+    background: rgba($warning, 0.1);
     color: $warning;
     box-shadow: 0 2px 8px rgba(230, 162, 60, 0.2);
   }
-  &.primary { 
-    background: rgba($primary-500, 0.1); 
+  &.primary {
+    background: rgba($primary-500, 0.1);
     color: $primary-500;
     box-shadow: 0 2px 8px rgba(39, 169, 226, 0.2);
   }
@@ -776,7 +799,7 @@ onMounted(() => {
   transition: all 0.3s ease;
   background: rgba(255, 255, 255, 0.8);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-  
+
   &:hover {
     background: $bg-hover;
     transform: translateX(5px);
@@ -797,7 +820,7 @@ onMounted(() => {
   color: $text-secondary;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   transition: all 0.3s ease;
-  
+
   &:hover {
     transform: scale(1.1);
   }
@@ -832,18 +855,18 @@ onMounted(() => {
 }
 
 .ranking-trend {
-  .up { 
+  .up {
     color: $success;
     transition: all 0.3s ease;
-    
+
     &:hover {
       transform: translateY(-2px);
     }
   }
-  .down { 
+  .down {
     color: $danger;
     transition: all 0.3s ease;
-    
+
     &:hover {
       transform: translateY(2px);
     }
@@ -873,11 +896,11 @@ onMounted(() => {
   .dashboard {
     padding: $spacing-md;
   }
-  
+
   .welcome-section {
     padding: $spacing-6;
   }
-  
+
   .welcome-title {
     font-size: $font-size-2xl;
   }
@@ -886,16 +909,16 @@ onMounted(() => {
     grid-template-columns: 1fr;
     gap: $spacing-4;
   }
-  
+
   .stat-card {
     padding: $spacing-4;
   }
-  
+
   .quick-actions {
     flex-direction: column;
     gap: $spacing-2;
   }
-  
+
   .content-grid {
     gap: $spacing-4;
   }
@@ -905,28 +928,28 @@ onMounted(() => {
   .dashboard {
     padding: $spacing-sm;
   }
-  
+
   .welcome-section {
     padding: $spacing-4;
   }
-  
+
   .welcome-title {
     font-size: $font-size-xl;
   }
-  
+
   .stat-card {
     padding: $spacing-3;
   }
-  
+
   .stat-value {
     font-size: $font-size-2xl;
   }
-  
+
   .chart-card {
     :deep(.el-card__header) {
       padding: $spacing-3 $spacing-4;
     }
-    
+
     :deep(.el-card__body) {
       padding: $spacing-4;
     }

@@ -5,16 +5,20 @@
       <h2 class="page-title">内容管理</h2>
       <div class="page-actions">
         <el-button type="primary" @click="handleAddContent">
-          <el-icon><Plus /></el-icon> 添加内容
+          <el-icon><Plus /></el-icon>
+          添加内容
         </el-button>
         <el-button type="success" @click="handleBatchPublish">
-          <el-icon><Check /></el-icon> 批量发布
+          <el-icon><Check /></el-icon>
+          批量发布
         </el-button>
         <el-button type="warning" @click="handleBatchUnpublish">
-          <el-icon><Close /></el-icon> 批量下架
+          <el-icon><Close /></el-icon>
+          批量下架
         </el-button>
         <el-button type="danger" @click="handleBatchDelete">
-          <el-icon><Delete /></el-icon> 批量删除
+          <el-icon><Delete /></el-icon>
+          批量删除
         </el-button>
       </div>
     </div>
@@ -26,7 +30,12 @@
           <el-input v-model="searchForm.title" placeholder="请输入内容标题" clearable />
         </el-form-item>
         <el-form-item label="分类">
-          <el-select v-model="searchForm.categoryId" placeholder="请选择分类" clearable popper-append-to-body>
+          <el-select
+            v-model="searchForm.categoryId"
+            placeholder="请选择分类"
+            clearable
+            popper-append-to-body
+          >
             <el-option label="技术文档" value="1" />
             <el-option label="博客文章" value="2" />
             <el-option label="新闻资讯" value="3" />
@@ -34,7 +43,12 @@
           </el-select>
         </el-form-item>
         <el-form-item label="状态">
-          <el-select v-model="searchForm.status" placeholder="请选择状态" clearable popper-append-to-body>
+          <el-select
+            v-model="searchForm.status"
+            placeholder="请选择状态"
+            clearable
+            popper-append-to-body
+          >
             <el-option label="正常" value="1" />
             <el-option label="下架" value="0" />
           </el-select>
@@ -50,10 +64,12 @@
         </el-form-item>
         <el-form-item>
           <el-button type="primary" @click="handleSearch">
-            <el-icon><Search /></el-icon> 搜索
+            <el-icon><Search /></el-icon>
+            搜索
           </el-button>
           <el-button @click="resetForm">
-            <el-icon><RefreshRight /></el-icon> 重置
+            <el-icon><RefreshRight /></el-icon>
+            重置
           </el-button>
         </el-form-item>
       </el-form>
@@ -91,7 +107,11 @@
         </el-table-column>
         <el-table-column prop="status" label="状态" width="100">
           <template #default="scope">
-            <el-tag :type="scope.row.status === 1 ? 'success' : 'warning'" size="small" class="content-status">
+            <el-tag
+              :type="scope.row.status === 1 ? 'success' : 'warning'"
+              size="small"
+              class="content-status"
+            >
               {{ scope.row.status === 1 ? '正常' : '下架' }}
             </el-tag>
           </template>
@@ -105,31 +125,39 @@
                 type="primary"
                 size="small"
                 class="action-btn"
-                @click="handleEdit(scope.row)">
-                <el-icon><Edit /></el-icon> 编辑
+                @click="handleEdit(scope.row)"
+              >
+                <el-icon><Edit /></el-icon>
+                编辑
               </el-button>
               <el-button
                 v-if="scope.row.status === 0"
                 type="success"
                 size="small"
                 class="action-btn"
-                @click="handlePublish(scope.row)">
-                <el-icon><Check /></el-icon> 发布
+                @click="handlePublish(scope.row)"
+              >
+                <el-icon><Check /></el-icon>
+                发布
               </el-button>
               <el-button
                 v-if="scope.row.status === 1"
                 type="warning"
                 size="small"
                 class="action-btn"
-                @click="handleUnpublish(scope.row)">
-                <el-icon><Close /></el-icon> 下架
+                @click="handleUnpublish(scope.row)"
+              >
+                <el-icon><Close /></el-icon>
+                下架
               </el-button>
               <el-button
                 type="danger"
                 size="small"
                 class="action-btn"
-                @click="handleDelete(scope.row)">
-                <el-icon><Delete /></el-icon> 删除
+                @click="handleDelete(scope.row)"
+              >
+                <el-icon><Delete /></el-icon>
+                删除
               </el-button>
             </div>
           </template>
@@ -208,8 +236,14 @@ const generateMockData = () => {
       viewCount: Math.floor(Math.random() * 1000),
       commentCount: Math.floor(Math.random() * 100),
       status: Math.floor(Math.random() * 2),
-      createTime: new Date(Date.now() - Math.random() * 30 * 24 * 60 * 60 * 1000).toISOString().slice(0, 19).replace('T', ' '),
-      updateTime: new Date(Date.now() - Math.random() * 15 * 24 * 60 * 60 * 1000).toISOString().slice(0, 19).replace('T', ' ')
+      createTime: new Date(Date.now() - Math.random() * 30 * 24 * 60 * 60 * 1000)
+        .toISOString()
+        .slice(0, 19)
+        .replace('T', ' '),
+      updateTime: new Date(Date.now() - Math.random() * 15 * 24 * 60 * 60 * 1000)
+        .toISOString()
+        .slice(0, 19)
+        .replace('T', ' ')
     })
   }
   return data
@@ -221,7 +255,7 @@ const loadContentList = async () => {
   try {
     // 模拟API请求
     await new Promise(resolve => setTimeout(resolve, 500))
-    
+
     const data = generateMockData()
     contentList.value = data.slice(
       (pagination.currentPage - 1) * pagination.pageSize,
@@ -371,7 +405,7 @@ onMounted(() => {
       .el-button {
         border-radius: $border-radius-base;
         transition: all 0.3s ease;
-        
+
         &:hover {
           transform: translateY(-2px);
           box-shadow: 0 4px 12px rgba(255, 255, 255, 0.3);
@@ -381,7 +415,7 @@ onMounted(() => {
           background: rgba(255, 255, 255, 0.2);
           border: 1px solid rgba(255, 255, 255, 0.3);
           color: #fff;
-          
+
           &:hover {
             background: rgba(255, 255, 255, 0.3);
             box-shadow: 0 6px 16px rgba(255, 255, 255, 0.4);
@@ -392,7 +426,7 @@ onMounted(() => {
           background: rgba(103, 194, 58, 0.2);
           border: 1px solid rgba(103, 194, 58, 0.3);
           color: #fff;
-          
+
           &:hover {
             background: rgba(103, 194, 58, 0.3);
             box-shadow: 0 4px 12px rgba(103, 194, 58, 0.4);
@@ -403,7 +437,7 @@ onMounted(() => {
           background: rgba(230, 162, 60, 0.2);
           border: 1px solid rgba(230, 162, 60, 0.3);
           color: #fff;
-          
+
           &:hover {
             background: rgba(230, 162, 60, 0.3);
             box-shadow: 0 4px 12px rgba(230, 162, 60, 0.4);
@@ -414,7 +448,7 @@ onMounted(() => {
           background: rgba(245, 108, 108, 0.2);
           border: 1px solid rgba(245, 108, 108, 0.3);
           color: #fff;
-          
+
           &:hover {
             background: rgba(245, 108, 108, 0.3);
             box-shadow: 0 4px 12px rgba(245, 108, 108, 0.4);
@@ -431,7 +465,7 @@ onMounted(() => {
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
     background: $bg-color;
     transition: all 0.3s ease;
-    
+
     &:hover {
       box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
     }
@@ -484,7 +518,7 @@ onMounted(() => {
         background: linear-gradient(135deg, $primary-color 0%, $primary-dark 100%);
         border: none;
         box-shadow: 0 3px 8px rgba(39, 169, 226, 0.3);
-        
+
         &:hover {
           box-shadow: 0 6px 16px rgba(39, 169, 226, 0.4);
         }
@@ -534,7 +568,7 @@ onMounted(() => {
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
     background: $bg-color;
     transition: all 0.3s ease;
-    
+
     &:hover {
       box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
     }
@@ -559,7 +593,7 @@ onMounted(() => {
       td {
         padding: 14px 16px;
         transition: all 0.3s ease;
-        
+
         &:hover {
           background-color: rgba(39, 169, 226, 0.05);
         }
@@ -568,11 +602,11 @@ onMounted(() => {
       .el-table__row {
         transition: all 0.3s ease;
         border-bottom: 1px solid $border-light;
-        
+
         &:last-child {
           border-bottom: none;
         }
-        
+
         &:hover {
           transform: translateY(-1px);
           box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
@@ -583,7 +617,7 @@ onMounted(() => {
         font-weight: 500;
         color: #2c3e50;
         transition: all 0.3s ease;
-        
+
         &:hover {
           color: $primary-color;
           text-decoration: underline;
@@ -596,7 +630,7 @@ onMounted(() => {
         padding: 4px 12px;
         font-weight: 500;
         transition: all 0.3s ease;
-        
+
         &:hover {
           transform: scale(1.05);
         }
@@ -612,7 +646,7 @@ onMounted(() => {
         .action-btn {
           border-radius: $border-radius-base;
           transition: all 0.3s ease;
-          
+
           &:hover {
             transform: translateY(-2px);
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
@@ -630,7 +664,7 @@ onMounted(() => {
         .el-pager li {
           border-radius: $border-radius-base;
           transition: all 0.3s ease;
-          
+
           &:hover {
             transform: translateY(-1px);
           }
@@ -655,7 +689,7 @@ onMounted(() => {
     font-size: 12px;
     font-weight: 500;
     transition: all 0.3s ease;
-    
+
     &:hover {
       transform: scale(1.05);
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -682,25 +716,25 @@ onMounted(() => {
   .content-view {
     padding: $spacing-lg;
   }
-  
+
   .page-header {
     flex-direction: column;
     align-items: flex-start;
     gap: $spacing-md;
-    
+
     .page-actions {
       width: 100%;
       justify-content: flex-start;
     }
   }
-  
+
   .filter-form {
     .el-form-item {
       .el-input,
       .el-select {
         width: 160px;
       }
-      
+
       .el-date-picker {
         width: 240px;
       }
@@ -712,12 +746,12 @@ onMounted(() => {
   .content-view {
     padding: $spacing-md;
   }
-  
+
   .filter-form {
     flex-direction: column;
     align-items: stretch;
     gap: $spacing-md;
-    
+
     .el-form-item {
       .el-input,
       .el-select,
@@ -726,11 +760,11 @@ onMounted(() => {
       }
     }
   }
-  
+
   .action-buttons {
     justify-content: center;
   }
-  
+
   .pagination-container {
     justify-content: center;
   }
